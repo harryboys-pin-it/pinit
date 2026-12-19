@@ -815,11 +815,86 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .chat-form input:focus{border-color:var(--accent)}
 .chat-form .btn-accent{height:42px}
 @media (max-width:860px){.chat{height:min(86dvh,700px)}.actions .chat-btn{overflow:visible}}
+
+/* ---------- the simpler look: two panes in a list, everything else one tap away ---------- */
+.sync-chip{display:none!important}
+.lib-toggle{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:600 13px var(--f-body);cursor:pointer;white-space:nowrap}
+.lib-toggle .ic{width:16px;height:16px}
+.lib-toggle.on{background:var(--sel);border-color:var(--sel)}
+.library .chips{flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none}
+.library .chips .chip{height:28px;padding:0 10px;font-size:12.5px}
+.lib-ex{margin-top:6px;border-top:1px solid var(--line);padding-top:4px}
+.lib-ex>summary{display:flex;align-items:center;gap:8px;padding:8px 10px;list-style:none;cursor:pointer;color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.lib-ex>summary::-webkit-details-marker{display:none}
+.lib-ex>summary .ic{width:14px;height:14px;transform:rotate(-90deg);transition:transform .15s}
+.lib-ex[open]>summary .ic{transform:none}
+.lib-ex .tag-ex{display:none}
+.lib-foot .pill{display:none}
+.list-hero>.cover{display:none}
+.top-grad{padding:20px 20px 12px}
+.list-hero h1{font-size:26px;line-height:1.15;letter-spacing:-.015em}
+.list-hero h1 .pen,.desc .pen,.meta .pen{display:none}
+.desc{margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;max-width:100%}
+.desc.open{white-space:normal;overflow:visible}
+.desc.open .pen{display:inline-grid}
+.meta .avs+span{display:none}
+.actions{padding-top:12px;gap:8px}
+.more{position:relative}
+.more>summary{list-style:none;cursor:pointer}
+.more>summary::-webkit-details-marker{display:none}
+.actions .more>summary{width:40px;padding:0;justify-content:center}
+.more .menu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:230px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 12px 32px rgba(var(--shadow),.16);display:flex;flex-direction:column}
+.map-tools .more .menu{left:auto;right:auto}
+.mi{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--fg);font:500 14px var(--f-body);text-align:left;cursor:pointer;white-space:nowrap}
+.mi:hover,.mi:focus-visible{background:var(--hover)}
+.mi .ic{width:16px;height:16px;color:var(--muted)}
+.info-card{margin:4px 20px 6px}
+.rows-head:not(.edit-hint){display:none}
+.col-by,.col-date{display:none}
+.main{--cols:24px 36px minmax(0,1fr)}
+.st-filter{gap:2px;padding:6px 16px 2px}
+.st-filter .chip{height:28px;padding:0 10px;font-size:12.5px;background:none;border-color:transparent}
+.st-filter .chip.on{background:var(--panel-2);border-color:var(--line);color:var(--fg)}
+.coords{display:none}
+.d-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.d-go{margin-left:auto}
+.accs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.acc{border-bottom:1px solid var(--line)}
+.acc>summary{display:flex;align-items:center;gap:10px;min-height:48px;list-style:none;cursor:pointer}
+.acc>summary::-webkit-details-marker{display:none}
+.acc-t{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;flex:none}
+.acc-t .ic{width:16px;height:16px;color:var(--muted)}
+.acc-h{flex:1;min-width:0;text-align:right;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc>summary>.ic{width:16px;height:16px;color:var(--muted);flex:none;transition:transform .15s}
+.acc[open]>summary>.ic{transform:rotate(180deg)}
+.acc-b{padding:0 0 14px;display:flex;flex-direction:column;gap:10px}
+.acc-b>.d-sec>h3,.acc-b>section>h3,.acc-b .g-info>h3{display:none}
+.acc-b #privNote{min-height:70px}
+.acc-b .d-actions{margin-top:4px}
+@media (min-width:861px){
+  .app{grid-template-rows:auto minmax(0,1fr)}
+  .library,.main{grid-row:2 / -1}
+  body.lib-closed .app{grid-template-columns:minmax(360px,440px) minmax(0,1fr)}
+  body.lib-closed .library{display:none}
+  body.lib-closed .main{grid-column:1}
+  body.lib-closed .mapwrap,body.lib-closed .detail{grid-column:2}
+  body.has-detail .app{grid-template-rows:auto clamp(180px,30vh,260px) minmax(0,1fr)}
+  body.has-detail .mapwrap{grid-row:2}
+  body.has-detail .detail{grid-row:3;justify-self:stretch;align-self:stretch;width:auto;max-width:none;margin:0;background:var(--panel);backdrop-filter:none;border-radius:14px;padding:22px max(24px,calc((100% - 620px) / 2)) 28px}
+  body.has-detail .map-tools,body.has-detail .map-note{display:none}
+}
+@media (max-width:860px){
+  .lib-toggle{display:none}
+  .main .can-save{grid-template-columns:22px 36px minmax(0,1fr) 36px}
+  .main{--cols:22px 36px minmax(0,1fr)}
+  .top-grad,body.mini[data-tab="list"] .top-grad{padding:10px 14px 8px}
+  .list-hero h1{font-size:20px}
+}
 </style>
 
 <div class="app" id="app">
   <header class="topbar">
-    <div class="brand"><span class="mark"></span><span>PinIt</span></div>
+    <div class="brand"><span class="mark"></span><span>PinIt</span></div><button type="button" class="lib-toggle" id="libToggle" data-action="lib-toggle"></button>
     <label class="search" for="q"><span id="searchIc"></span><input id="q" type="search" placeholder="Search your lists" autocomplete="off" aria-label="Search your lists"></label>
     <div class="top-right"><button class="acct-btn" type="button" data-action="account" id="acctBtn" hidden></button><button class="sync-chip" type="button" data-action="settings" id="syncChip"></button><button class="icon-btn" type="button" data-action="settings" title="Settings" aria-label="Settings" id="keyBtn"></button></div>
   </header>
@@ -914,6 +989,8 @@ const ICONS = {
   updown:'M8 9l4-4 4 4M8 15l4 4 4-4',
   check:'M5 12l5 5L20 7',
   chev:'M6 9l6 6 6-6',
+  more:'M5 10.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM12 10.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM19 10.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4z',
+  panel:'M4 5h16v14H4zM9 5v14',
   film:'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4',
   tv:'M3 6h18v12H3zM8 21h8M12 18v3',
   book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h11',
@@ -924,7 +1001,7 @@ const ICONS = {
   expand:'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7',
   photos:'M3 8h14v12H3zM7 8V4h14v12h-4M3 17l4-4 3 3 3-4 4 5'
 };
-const FILLED = new Set(['play','pause','next','prev','star']);
+const FILLED = new Set(['more', 'play','pause','next','prev','star']);
 function icon(n, cls = '') {
   const d = ICONS[n] || ICONS.pin;
   return FILLED.has(n)
@@ -1189,7 +1266,7 @@ if (!S || !Array.isArray(S.lists)) S = window.PINIT_CONFIG && /^#join-/.test(loc
 normalise(S); stampAdded(S); stampStatus(S);
 if (seeded3) { try { localStorage.setItem(STORE_KEY, JSON.stringify({lists:S.lists.filter(l => !l.remote)})); } catch (e) {} }
 
-const V = {list:S.lists[0] ? S.lists[0].id : 'all', editLib:false, editList:false, editing:null, sel:null, detail:false, playing:false, drop:false, q:'', filter:'all', tab:'list', route:true, stFilter:'all', replay:false, rp:0, pi:null,
+const V = {libOpen:false, acc:new Set(), exOpen:false, list:S.lists[0] ? S.lists[0].id : 'all', editLib:false, editList:false, editing:null, sel:null, detail:false, playing:false, drop:false, q:'', filter:'all', tab:'list', route:true, stFilter:'all', replay:false, rp:0, pi:null,
   delConfirm:false, mapKey:'', mapScope:'', mainScope:'', dropIds:null, photoFor:null, infoClosed:new Set(), infoOpen:new Set()};
 let MAP = null;
 
@@ -1965,12 +2042,18 @@ function photoHTML(ph) {
 function render() {
   if (V.list !== 'all' && !getList(V.list)) V.list = S.lists[0] ? S.lists[0].id : 'all';
   document.body.dataset.tab = V.tab;
+  /* Wide screens: "Your lists" folds away once a list is open, so the list and the pin have the room. */
+  document.body.classList.toggle('lib-closed', !V.libOpen);
+  const lt = $('#libToggle');
+  if (lt) { lt.innerHTML = `${icon('panel')}<span>${V.libOpen ? 'Hide lists' : 'Your lists'}</span>`; lt.setAttribute('aria-expanded', String(V.libOpen)); lt.classList.toggle('on', V.libOpen); }
   updateMini();
   renderLibrary(); renderMain(); renderDetail(); renderMapTools(); renderNav(); syncMap(); renderReplay();
 }
 function renderLibrary() {
   const f = V.filter;
-  const lists = S.lists.filter(l => f === 'all' || l.type === f);
+  const lists = S.lists.filter(l => (f === 'all' || l.type === f) && !l.sample);
+  const examples = S.lists.filter(l => (f === 'all' || l.type === f) && l.sample);
+  const exOpen = V.exOpen || examples.some(l => l.id === V.list);
   const total = S.lists.reduce((n, l) => n + l.pins.length, 0);
   const inner = l => `<span class="cover sm">${cover(l)}</span>
     <span class="lib-txt"><span class="lib-name">${esc(l.name)}${chatUnread(l) ? '<i class="unread" title="New chat messages"></i>' : ''}</span>
@@ -1981,7 +2064,8 @@ function renderLibrary() {
   $('#library').innerHTML = `
     <div class="lib-head"><h2>${icon('library')} Your lists</h2><span class="lib-head-btns">${S.lists.length ? `<button type="button" class="txt-btn ${V.editLib ? 'on' : ''}" data-action="lib-edit" aria-pressed="${V.editLib}">${V.editLib ? 'Done' : 'Edit'}</button>` : ''}<button type="button" class="icon-btn" data-action="import" aria-label="Import from Google Maps" title="Import from Google Maps">${icon('import')}</button><button type="button" class="icon-btn" data-action="new-list" aria-label="New list" title="New list">${icon('plus')}</button></span></div>
     <div class="chips">${[['all','All'],['trip','Trips'],['guide','Guides'],['wishlist','Wishlists']].map(([k, t]) => `<button type="button" class="chip ${f === k ? 'on' : ''}" data-action="filter" data-f="${k}">${t}</button>`).join('')}</div>
-    <div class="lib-list">${f === 'all' ? row(ALL) : ''}${lists.map(row).join('') || '<p class="muted" style="padding:8px 10px;margin:0">No lists of this type yet.</p>'}</div>
+    <div class="lib-list">${f === 'all' ? row(ALL) : ''}${lists.map(row).join('') || (examples.length ? '' : '<p class="muted" style="padding:8px 10px;margin:0">No lists of this type yet.</p>')}
+      ${examples.length ? `<details class="lib-ex" ${exOpen ? 'open' : ''}><summary>${icon('chev')}<span>Examples</span><span class="info-count">${examples.length}</span></summary>${examples.map(row).join('')}</details>` : ''}</div>
     <div class="lib-foot"><button type="button" class="pill sm" data-action="photo-import">${icon('photos')} <span class="lf-l">Import trip photos</span></button><button type="button" class="pill sm" data-action="import">${icon('import')} <span class="lf-l">Import from Google Maps</span></button><span>${accountOn() ? 'Your lists are saved to your account.' : STORE.kind === 'hosted' && STORE.on ? 'Private lists stay on this device. <button type="button" class="link-btn" data-action="account">Sign in</button> to keep them everywhere.' : STORE.on ? 'Shared lists update for everyone with access. Private lists stay on this device.' : 'Your lists are saved in this browser only.'}</span></div>`;
 }
 function rowHTML(x, i, showList) {
@@ -2199,6 +2283,17 @@ function listHTML() {
   const ed = canEdit(l), fo = isForeign(l);
   const people = l.id === 'all' ? ['You'] : l.by ? [l.by] : fo ? [ownerName(l), ...l.collab.filter(n => n !== ownerName(l)), ...(l.role === 'viewer' ? [] : ['You'])] : ['You', ...l.collab];
   const isTrip = l.type === 'trip';
+  const mi = (act, ic, t, extra = '') => `<button type="button" class="mi" data-action="${act}" ${extra}>${icon(ic)}<span>${t}</span></button>`;
+  const menu = [
+    ed || l.id === 'all' ? mi('add-item', 'plus', 'Add to this list') : '',
+    ed && items.length ? mi('list-edit', 'updown', 'Reorder or remove') : '',
+    ed ? mi('edit-list-field', 'edit', 'Rename', 'data-f="name"') : '',
+    ed ? mi('edit-list-field', 'edit', l.desc ? 'Edit description' : 'Add a description', 'data-f="desc"') : '',
+    ed ? mi('edit-people', 'users', 'People on this list') : '',
+    ed && INFO_CFG[l.type] ? mi('info-edit', 'info', `Edit ${INFO_CFG[l.type].title.toLowerCase()}`, `data-id="${l.id}"`) : '',
+    ed && isTrip ? mi('photo-import', 'photos', 'Import trip photos') : '',
+    ed ? mi('import', 'import', 'Import from Google Maps') : ''
+  ].filter(Boolean).join('');
   return `<div class="top-grad" style="--a:${listColors(l)[1]}">
     <div class="list-hero">
       <div class="cover lg">${cover(l)}</div>
@@ -2217,8 +2312,8 @@ function listHTML() {
     <div class="actions">
       ${l.id !== 'all' && !l.by ? `<button type="button" class="pill act" data-action="share" aria-label="Share">${icon('share')}<span>Share</span></button>` : ''}
       ${chatOn(l) ? `<button type="button" class="pill act chat-btn" data-action="chat" aria-label="${chatUnread(l) ? 'Chat, new messages' : 'Chat'}">${icon('chat')}<span>Chat</span>${chatUnread(l) ? '<i class="unread"></i>' : ''}</button>` : ''}
-      ${ed || l.id === 'all' ? `<button type="button" class="pill act act-add" data-action="add-item">${icon('plus')}<span>Add</span></button>` : ''}
-      ${ed && items.length ? `<button type="button" class="pill act ${V.editList ? 'primary' : ''}" data-action="list-edit" aria-pressed="${V.editList}" aria-label="${V.editList ? 'Done editing' : 'Edit the list'}">${V.editList ? `${icon('check')}<span>Done</span>` : `${icon('edit')}<span>Edit</span>`}</button>` : ''}
+      ${V.editList && ed ? `<button type="button" class="pill act primary" data-action="list-edit" aria-pressed="true" aria-label="Done editing">${icon('check')}<span>Done</span></button>` : ''}
+      ${menu ? `<details class="more"><summary class="pill act" aria-label="More options" title="More">${icon('more')}</summary><div class="menu" role="menu">${menu}</div></details>` : ''}
     </div>
   </div>
   ${l.id !== 'all' && !ed ? `<p class="ro-note">${icon('bookmark')}<span>View only. Tap the bookmark next to anything to save it to one of your own lists.</span></p>` : ''}
@@ -2259,7 +2354,7 @@ function infoCardHTML(l) {
   const cfg = INFO_CFG[l.type]; if (!cfg || l.id === 'all') return '';
   const items = l.info || []; const ed = canEdit(l);
   if (!items.length && !ed) return '';
-  return `<details class="info-card" data-list="${l.id}" ${V.infoOpen.has(l.id) || (!isMobile() && !V.infoClosed.has(l.id)) ? 'open' : ''}>
+  return `<details class="info-card" data-list="${l.id}" ${V.infoOpen.has(l.id) ? 'open' : ''}>
     <summary class="info-head">${icon('info')}<span>${cfg.title}</span>${items.length ? `<span class="info-count">${items.length}</span>` : ''}<span class="info-chev">${icon('chev')}</span></summary>
     <div class="info-body">
       ${items.length
@@ -2511,38 +2606,41 @@ function openPhotoViewer(id, i) {
       ${n > 1 ? `<button type="button" class="icon-btn" data-action="view-photo" data-id="${id}" data-i="${i - 1}" aria-label="Previous photo">${icon('prev')}</button><button type="button" class="icon-btn" data-action="view-photo" data-id="${id}" data-i="${i + 1}" aria-label="Next photo">${icon('next')}</button>` : ''}
       <button type="button" class="ghost" data-action="modal-close">Close</button></div>`);
 }
+/* A row in the pin panel that opens for more. Which ones are open is remembered while the page is open. */
+const acc = (k, title, hint, body) => `<details class="acc" data-k="${k}" ${V.acc.has(k) ? 'open' : ''}><summary><span class="acc-t">${title}</span><span class="acc-h">${esc(hint || '')}</span>${icon('chev')}</summary><div class="acc-b">${body}</div></details>`;
+/* On wide screens the pin takes the right-hand side under a strip of map, so the map is resized to match. */
+function detailShown(on) {
+  if (document.body.classList.contains('has-detail') === on) return;
+  document.body.classList.toggle('has-detail', on);
+  if (!isMobile()) afterMapShown();
+}
 function renderDetail() {
   const d = $('#detail'); const f = V.sel && findPin(V.sel);
-  if (!f && V.preview && V.detail) { d.hidden = false; d.innerHTML = previewHTML(V.preview); return; }
-  if (!f || !V.detail) { d.hidden = true; d.innerHTML = ''; return; }
+  if (!f && V.preview && V.detail) { d.hidden = false; detailShown(true); d.innerHTML = previewHTML(V.preview); return; }
+  if (!f || !V.detail) { d.hidden = true; d.innerHTML = ''; detailShown(false); return; }
   const {p, l} = f; const c = cat(p.cat);
-  d.hidden = false;
+  d.hidden = false; detailShown(true);
   if (!isPlace(p)) { d.innerHTML = mediaDetailHTML(p, l); return; }
+  const ph = photosSecHTML(p, l);
   d.innerHTML = `
     <div class="d-top"><span class="d-list">${esc(l.name)}</span><button type="button" class="icon-btn" data-action="close-detail" aria-label="Close details">${icon('close')}</button></div>
     <h2 class="d-name">${esc(p.name)}</h2>
     <div class="d-meta"><span class="cat-chip" style="--c:${c.color}">${icon(c.icon)} ${c.label}</span>${p.area ? `<span>${esc(p.area)}</span>` : ''}${p.date ? `<span>${fmtDate(p.date, true)}</span>` : ''}</div>
-    ${hasLoc(p) ? `<div class="coords">${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</div>`
-      : `<div class="private" style="display:flex;align-items:center;gap:10px;justify-content:space-between"><span class="needs-loc">${icon('alert')} Not on the map yet</span>${canEdit(l) ? `<button type="button" class="pill sm primary" data-action="place-pin" data-id="${p.id}">${icon('pin')} Place on map</button>` : ''}</div>`}
+    ${hasLoc(p) ? '' : `<div class="private" style="display:flex;align-items:center;gap:10px;justify-content:space-between"><span class="needs-loc">${icon('alert')} Not on the map yet</span>${canEdit(l) ? `<button type="button" class="pill sm primary" data-action="place-pin" data-id="${p.id}">${icon('pin')} Place on map</button>` : ''}</div>`}
     ${saveBtnHTML(p, l)}
-    ${canEdit(l) ? statusSeg(p) : ''}
-    ${addedHTML(p)}
-    ${savedInHTML(p, l)}
+    <div class="d-row">${canEdit(l) ? statusSeg(p) : ''}<a class="pill sm d-go" href="${esc(GCACHE.get(p.id)?.data?.gmaps ? GCACHE.get(p.id).data.gmaps : /^https:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl)/.test(p.url || '') ? p.url :'https://www.google.com/maps/search/?api=1&query=' + (hasLoc(p) ? p.lat + ',' + p.lng : encodeURIComponent(p.name)))}" target="_blank" rel="noopener">${icon('ext')} Google Maps</a></div>
     <section class="d-sec"><h3>${icon('users')} Notes <span class="vis-tag">Seen by ${esc(visWho(l))}</span></h3>
-      ${[...(p.note ? [{by:p.by || 'You', text:p.note}] : []), ...p.memories].map(m => `<div class="memory">${avatar(m.by)}<div><strong>${esc(m.by)}</strong><p>${esc(m.text).replace(/\n/g, '<br>')}</p></div></div>`).join('') || '<p class="muted" style="font-size:13px">No notes yet.</p>'}
+      ${[...(p.note ? [{by:p.by || 'You', text:p.note}] : []), ...p.memories].map(m => `<div class="memory">${avatar(m.by)}<div><strong>${esc(m.by)}</strong><p>${esc(m.text).replace(/\n/g, '<br>')}</p></div></div>`).join('') || '<p class="muted" style="font-size:13px;margin:0">No notes yet.</p>'}
       ${canEdit(l) ? `<form class="mem-form" data-form="memory" data-id="${p.id}"><input id="memInput" name="m" placeholder="Add a note" autocomplete="off" maxlength="240" aria-label="Add a note"><button class="icon-btn" type="submit" aria-label="Add note">${icon('plus')}</button></form>` : ''}
     </section>
-    <section class="d-sec private"><h3>${icon('lock')} Private note <span class="vis-tag">Only you</span></h3>
-      <textarea id="privNote" data-id="${p.id}" rows="2" placeholder="Anything you want to remember but not share" aria-label="Private note">${esc(p.priv)}</textarea></section>
-    ${p.tags && p.tags.length ? `<div class="tags">${p.tags.map(t => `<span class="tag">#${esc(t)}</span>`).join('')}</div>` : ''}
-    ${hasLoc(p) ? `<section class="g-info" id="gInfo" data-id="${p.id}">${gInfoHTML(p)}</section>` : ''}
-    ${communityHTML(p)}
-    ${photosSecHTML(p, l)}
-    <div class="d-actions">
-      <a class="pill sm" href="${esc(GCACHE.get(p.id)?.data?.gmaps ? GCACHE.get(p.id).data.gmaps : /^https:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl)/.test(p.url || '') ? p.url :'https://www.google.com/maps/search/?api=1&query=' + (hasLoc(p) ? p.lat + ',' + p.lng : encodeURIComponent(p.name)))}" target="_blank" rel="noopener">${icon('ext')} Google Maps</a>
-      ${canEdit(l) ? `<button type="button" class="pill sm" data-action="edit-pin" data-id="${p.id}">${icon('edit')} Edit</button>` : ''}
-      ${canEdit(l) ? `<button type="button" class="pill sm danger ${V.delConfirm ? 'armed' : ''}" data-action="delete-pin" data-id="${p.id}">${icon('trash')} ${V.delConfirm ? 'Tap again to delete' : 'Delete'}</button>` : ''}
-    </div>`;
+    <div class="accs">
+    ${acc('priv', icon('lock') + ' Private note', p.priv ? String(p.priv).split('\n')[0] : 'Only you can see it', `<textarea id="privNote" data-id="${p.id}" rows="3" placeholder="Anything you want to remember but not share" aria-label="Private note">${esc(p.priv)}</textarea>`)}
+    ${hasLoc(p) ? acc('google', icon('info') + ' From Google Maps', 'Hours, rating, phone', `<section class="g-info" id="gInfo" data-id="${p.id}">${gInfoHTML(p)}</section>`) : ''}
+    ${ph ? acc('photos', icon('camera') + ' Photos', p.photos.length ? String(p.photos.length) : 'None yet', ph) : ''}
+    ${acc('saved', icon('library') + ' Saved in lists', (n => n === 1 ? '1 list' : n + ' lists')(listHits(p).length), savedInHTML(p, l))}
+    ${acc('more', icon('list') + ' Details', p.by ? 'Added by ' + (p.by === 'You' ? 'you' : p.by) : '', `${addedHTML(p)}${p.tags && p.tags.length ? `<div class="tags">${p.tags.map(t => `<span class="tag">#${esc(t)}</span>`).join('')}</div>` : ''}${communityHTML(p)}${canEdit(l) ? `<div class="d-actions"><button type="button" class="pill sm" data-action="edit-pin" data-id="${p.id}">${icon('edit')} Edit</button><button type="button" class="pill sm danger ${V.delConfirm ? 'armed' : ''}" data-action="delete-pin" data-id="${p.id}">${icon('trash')} ${V.delConfirm ? 'Tap again to delete' : 'Delete'}</button></div>` : ''}`)}
+    </div>
+`;
 }
 /* ---------- live details from Google (only while Google Maps is connected) ---------- */
 // Google's terms allow storing a place ID, so that is saved on the pin. Everything else
@@ -2652,12 +2750,18 @@ function renderMapTools() {
   const toggle = mix.places && mix.media ? `<span class="seg-toggle" role="group" aria-label="View">
       <button type="button" class="${mode === 'map' ? 'on' : ''}" data-action="set-view" data-v="map" aria-pressed="${mode === 'map'}">${icon('map')} Map</button>
       <button type="button" class="${mode === 'shelf' ? 'on' : ''}" data-action="set-view" data-v="shelf" aria-pressed="${mode === 'shelf'}">${icon('grid')} Shelf</button></span>` : '';
-  $('#mapTools').innerHTML = mode === 'shelf'
-    ? `${ro ? '' : `<button type="button" class="pill primary" data-action="add-item">${icon('plus')} Add</button>`}${toggle}`
-    : (ro ? '' : `<button type="button" class="pill primary" data-action="add-pin">${icon('plus')} Add place</button>`)
-      + `<button type="button" class="pill" data-action="fit-map" aria-label="Fit map to pins" title="Fit map to pins">${icon('fit')}</button>`
-      + (isTrip && mix.places ? `<button type="button" class="pill ${V.route ? 'on' : ''}" data-action="toggle-route" aria-pressed="${V.route}" title="Show the route between stops">${icon('route')} Route</button>` : '')
-      + toggle;
+  const mi = (act, ic, t, extra = '') => `<button type="button" class="mi" data-action="${act}" ${extra}>${icon(ic)}<span>${t}</span></button>`;
+  const both = mix.places && mix.media;
+  const items = mode === 'shelf'
+    ? (both ? mi('set-view', 'map', 'Show the map', 'data-v="map"') : '')
+    : mi('fit-map', 'fit', 'Fit the map to the pins')
+      + (isTrip && mix.places ? mi('toggle-route', 'route', V.route ? 'Hide the route' : 'Show the route') : '')
+      + (both ? mi('set-view', 'grid', 'Show as a shelf', 'data-v="shelf"') : '');
+  $('#mapTools').innerHTML = (ro ? '' : mode === 'shelf'
+      ? `<button type="button" class="pill primary" data-action="add-item">${icon('plus')} Add</button>`
+      : `<button type="button" class="pill primary" data-action="add-pin">${icon('plus')} Add place</button>`)
+    + (items ? `<details class="more"><summary class="pill" aria-label="Map options" title="Map options">${icon('more')}</summary><div class="menu" role="menu">${items}</div></details>` : '');
+  void toggle;
 }
 
 /* ---------- map or shelf: the right-hand view follows what the list holds ---------- */
@@ -2694,7 +2798,7 @@ function renderShelf() {
 }
 
 /* ---------- map sync ---------- */
-function mapPadRight() { return (!isMobile() && V.detail && (V.sel || V.preview)) ? (innerWidth <= 1180 ? 340 : 390) : 56; }
+function mapPadRight() { return 56; }
 function mapPad() { return document.body.classList.contains('mini') && V.tab === 'list' ? {t:34, r:40, b:30, l:40} : {t:72, r:mapPadRight(), b:isMobile() ? 70 : 60, l:56}; }
 function fitCurrent(anim) { const ps = currentItems().map(x => x.p).filter(hasLoc); if (MAP && ps.length) MAP.fit(ps, mapPad(), anim); }
 function syncMap() {
@@ -3623,7 +3727,8 @@ function toast(msg, undo) {
 
 /* ---------- actions ---------- */
 const ACTIONS = {
-  'open-list': t => { V.list = t.dataset.id; V.q = ''; V.editList = false; V.editing = null; V.stFilter = 'all'; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } $('#q').value = ''; stopPlay(); V.sel = null; V.detail = false; if (isMobile()) V.tab = 'list'; endDrop(); render(); },
+  'lib-toggle': () => { V.libOpen = !V.libOpen; render(); afterMapShown(); },
+  'open-list': t => { V.libOpen = false; setTimeout(afterMapShown, 0); V.list = t.dataset.id; V.q = ''; V.editList = false; V.editing = null; V.stFilter = 'all'; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } $('#q').value = ''; stopPlay(); V.sel = null; V.detail = false; if (isMobile()) V.tab = 'list'; endDrop(); render(); },
   'filter': t => { V.filter = t.dataset.f; renderLibrary(); },
   'select-pin': t => pickPin(t.dataset.id),
   'close-detail': () => { V.detail = false; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } renderDetail(); },
@@ -4016,8 +4121,15 @@ document.addEventListener('keydown', e => {
   if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches || !e.target.matches('.row[role=button]')) return;
   e.preventDefault(); pickPin(e.target.dataset.id);
 });
+document.addEventListener('click', e => {
+  document.querySelectorAll('details.more[open]').forEach(x => { if (!x.contains(e.target) || e.target.closest('.menu .mi')) x.open = false; });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.more[open]').forEach(x => { x.open = false; }); });
 document.addEventListener('toggle', e => {
   const d = e.target;
+  if (d.classList && d.classList.contains('acc')) { if (d.open) V.acc.add(d.dataset.k); else V.acc.delete(d.dataset.k); }
+  if (d.classList && d.classList.contains('lib-ex')) V.exOpen = d.open;
+  if (d.classList && d.classList.contains('more') && d.open) document.querySelectorAll('details.more[open]').forEach(x => { if (x !== d) x.open = false; });
   if (d.classList && d.classList.contains('info-card')) { if (d.open) { V.infoClosed.delete(d.dataset.list); V.infoOpen.add(d.dataset.list); } else { V.infoClosed.add(d.dataset.list); V.infoOpen.delete(d.dataset.list); } }
 }, true);
 document.addEventListener('dragover', e => { const z = e.target.closest && e.target.closest('#impZone, #phZone'); if (z) { e.preventDefault(); z.classList.add('over'); } });
