@@ -893,6 +893,16 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .act-row.is-hidden .act-txt{opacity:.5}
 .act-btns{display:flex;gap:2px;flex:none}
 .act-card .info-foot{margin-top:6px}
+@media (min-width:861px){
+  body.no-map .app{grid-template-columns:280px minmax(320px,1fr) minmax(340px,500px)}
+  body.lib-closed.no-map .app{grid-template-columns:minmax(340px,1fr) minmax(340px,500px)}
+  body.no-map .mapwrap{display:none}
+  body.no-map #detail{justify-self:stretch;width:auto;max-width:none;margin:0;backdrop-filter:none;background:var(--panel);border-radius:12px}
+}
+@media (min-width:861px) and (max-width:1180px){ body.no-map .app{grid-template-columns:240px minmax(300px,1fr) minmax(320px,420px)} }
+.d-empty{height:100%;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--muted);font-size:13.5px}
+.d-empty .ic{width:28px;height:28px;opacity:.5}
+.d-empty p{margin:0;max-width:24ch}
 </style>
 
 <div class="app" id="app">
@@ -1770,7 +1780,7 @@ function activityHTML(l) {
       <span class="act-latest">${first ? `${line(first)} <span class="act-ago">· ${whenShort(first.at)}</span>` : 'Nothing yet'}</span><span class="info-chev">${icon('chev')}</span></summary>
     <div class="act-body">
       ${list.length ? `<ol class="act-list">${list.map(e => `<li class="act-row${e.hidden ? ' is-hidden' : ''}">${avatar(e.who)}<span class="act-txt">${line(e)}<small>${whenShort(e.at)}${e.hidden ? ' · Hidden from everyone else' : ''}</small></span>${editing ? `<span class="act-btns"><button type="button" class="icon-btn xs" data-action="act-hide" data-id="${esc(String(e.id))}" data-src="${e.src}" aria-label="${e.hidden ? 'Show this to others' : 'Hide this from others'}" title="${e.hidden ? 'Show to others' : 'Hide from others'}">${icon(e.hidden ? 'eyeOff' : 'eye')}</button><button type="button" class="icon-btn xs" data-action="act-del" data-id="${esc(String(e.id))}" data-src="${e.src}" aria-label="Delete this entry" title="Delete">${icon('trash')}</button></span>` : ''}</li>`).join('')}</ol>`
-        : `<p class="info-empty">Changes to this list will show here: new places, photos, notes and edits.</p>`}
+        : `<p class="info-empty">Changes to this list will show here: new additions, photos, notes and edits.</p>`}
       ${own && list.length ? `<div class="info-foot"><span>${editing ? 'Hide anything you don’t want others on the list to see, or delete it.' : 'Everyone on the list sees this, except entries you hide.'}</span><button type="button" class="pill sm${editing ? ' primary' : ''}" data-action="act-edit">${editing ? `${icon('check')} Done` : `${icon('edit')} Edit`}</button></div>` : ''}
     </div>
   </details>`;
@@ -2218,6 +2228,7 @@ function render() {
   document.body.dataset.tab = V.tab;
   /* Wide screens: "Your lists" folds away to give the list, map and pin more room, and comes back with one click. */
   document.body.classList.toggle('lib-closed', !V.libOpen);
+  { const nm = noMap(), was = document.body.classList.contains('no-map'); document.body.classList.toggle('no-map', nm); if (was && !nm) setTimeout(afterMapShown, 0); }
   const lt = $('#libToggle');
   if (lt) { lt.innerHTML = `${icon(V.libOpen ? 'panelHide' : 'panelShow')}<span>${V.libOpen ? 'Hide lists' : 'Show lists'}</span>`; lt.title = V.libOpen ? 'Hide your lists' : 'Show your lists'; lt.setAttribute('aria-expanded', String(V.libOpen)); lt.classList.toggle('on', V.libOpen); }
   updateMini();
@@ -2795,9 +2806,15 @@ function openPhotoViewer(id, i) {
       ${n > 1 ? `<button type="button" class="icon-btn" data-action="view-photo" data-id="${id}" data-i="${i - 1}" aria-label="Previous photo">${icon('prev')}</button><button type="button" class="icon-btn" data-action="view-photo" data-id="${id}" data-i="${i + 1}" aria-label="Next photo">${icon('next')}</button>` : ''}
       <button type="button" class="ghost" data-action="modal-close">Close</button></div>`);
 }
+/* Lists with nothing that has a place (films, books, shows) need no map: list and details only. */
+function noMap() {
+  if (isMobile() || V.q) return false;
+  const l = curList(); return !!l && l.id !== 'all' && l.pins.length > 0 && !l.pins.some(p => isPlace(p));
+}
 function renderDetail() {
   const d = $('#detail'); const f = V.sel && findPin(V.sel);
   if (!f && V.preview && V.detail) { d.hidden = false; d.innerHTML = previewHTML(V.preview); return; }
+  if ((!f || !V.detail) && noMap()) { d.hidden = false; d.innerHTML = `<div class="d-empty">${icon('list')}<p>Pick something from the list to see its details here.</p></div>`; return; }
   if (!f || !V.detail) { d.hidden = true; d.innerHTML = ''; return; }
   const {p, l} = f; const c = cat(p.cat);
   d.hidden = false;
