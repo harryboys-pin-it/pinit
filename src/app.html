@@ -827,6 +827,36 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   body.lib-closed .mapwrap,body.lib-closed .detail{grid-column:2}
 }
 @media (max-width:860px){.lib-toggle{display:none}}
+/* smaller list titles, trip dates and place, own cover photos */
+.list-hero h1{font-size:clamp(21px,1.7vw,25px);line-height:1.15;letter-spacing:-.015em}
+.cover.lg{width:112px;height:112px}
+.cover img.cv{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.list-hero{align-items:flex-start}
+.cover-wrap{position:relative;flex:none}
+.trip-when{gap:4px 12px}
+.cover-pen,.cover-rm{position:absolute;display:grid;place-items:center;border:0;border-radius:999px;background:var(--panel);color:var(--fg);box-shadow:0 2px 8px rgba(var(--shadow),.25);cursor:pointer;padding:0}
+.cover-pen{right:-6px;bottom:-6px;width:30px;height:30px}
+.cover-pen .ic{width:15px;height:15px}
+.cover-rm{right:-6px;top:-6px;width:24px;height:24px;opacity:0;transition:opacity .15s}
+.cover-rm .ic{width:12px;height:12px}
+.cover-wrap:hover .cover-rm,.cover-rm:focus-visible{opacity:1}
+@media (hover:none){.cover-rm{opacity:1}}
+.trip-when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--fg) 82%,transparent)}
+.trip-when>span{display:inline-flex;align-items:center;gap:5px}
+.trip-when .ic{width:14px;height:14px;opacity:.75}
+.trip-when .pen{width:24px;height:24px;margin-left:-6px}
+.when-form{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.when-form label{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);flex:1 1 150px;min-width:0}
+.when-form label .ic{width:14px;height:14px;opacity:.7;flex:none}
+.when-form input{border:0;outline:0;background:transparent;font:inherit;font-size:13px;color:var(--fg);width:100%;min-width:0}
+.when-form .pill{height:34px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){
+  .list-hero h1{font-size:18px}
+  .cover.lg{width:88px;height:88px}
+  body.mini[data-tab="list"] .cover-wrap{display:none}
+  .trip-when{font-size:12.5px}
+}
 </style>
 
 <div class="app" id="app">
@@ -926,7 +956,7 @@ const ICONS = {
   updown:'M8 9l4-4 4 4M8 15l4 4 4-4',
   check:'M5 12l5 5L20 7',
   chev:'M6 9l6 6 6-6',
-  panel:'M4 5h16v14H4zM9 5v14',
+  panel:'M4 5h16v14H4zM9 5v14', cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
   film:'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4',
   tv:'M3 6h18v12H3zM8 21h8M12 18v3',
   book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h11',
@@ -1037,13 +1067,14 @@ function P(name, c, area, lat, lng, extra = {}) {
 function seed() {
   const ph = (...s) => s.map(n => ({kind:'sample', seed:n}));
   return {lists:[
-    {id:'lisbon', name:'Lisbon, May 2025', type:'trip', vis:'shared', collab:['Sam','Jess'], colors:['#F8DCCB','#EFA785'],
+    {id:'lisbon', name:'Lisbon, May 2025', where:'Lisbon', type:'trip', vis:'shared', collab:['Sam','Jess'], colors:['#F8DCCB','#EFA785'],
      desc:'Long weekend with Sam and Jess. Everyone adds their own photos and notes to each stop.',
      info:[
+      {id:uid(), label:'Accommodation', value:'Apartment on Rua da Rosa, Bairro Alto. Check in from 3pm. Door code is in the group chat.'},
+      {id:uid(), label:'Travel', value:'Flights out: Gatwick 07:10, Mon 12 May\nBack: Lisbon 19:40, Wed 14 May'},
+      {id:uid(), label:'Kitty', value:'€40 each for shared meals. Sam holds it.'},
       {id:uid(), label:'Splitwise', value:'https://www.splitwise.com/join/lisbon-may-25'},
-      {id:uid(), label:"Where we're staying", value:'Apartment on Rua da Rosa, Bairro Alto. Check in from 3pm. Door code is in the group chat.'},
-      {id:uid(), label:'Flights', value:'Out: Gatwick 07:10, Mon 12 May\nBack: Lisbon 19:40, Wed 14 May'},
-      {id:uid(), label:'Kitty', value:'€40 each for shared meals. Sam holds it.'}
+      {id:uid(), label:'Organiser', value:'Sam: 07700 900123\nJess: 07700 900456'}
      ], pins:[
       P('Time Out Market Lisboa','food','Cais do Sodré',38.7069,-9.1458,{date:'2025-05-12',by:'Sam',note:'Lunch on day one. Get the croquetas and grab a table near the back where it is quieter.',priv:'Paid for everyone. Sam owes me €18.',photos:ph(11,12,13),memories:[{by:'Jess',text:'The queue for the ham stand was worth it.'}],tags:['lunch']}),
       P('Park','drink','Bairro Alto',38.7106,-9.1478,{date:'2025-05-12',note:'Rooftop bar on top of a multi-storey car park. Walk up the ramp past level 5 and get there before sunset.',photos:ph(21,22),memories:[{by:'Sam',text:'Best sunset of the trip.'}],tags:['sunset','rooftop']}),
@@ -1197,6 +1228,20 @@ if (S && Array.isArray(S.lists) && !lsGet('pinit-seed-3') && S.lists.some(l => l
   seeded3 = true;
 }
 lsSet('pinit-seed-3', '1');
+/* Older copies of the Lisbon example: Accommodation label, Splitwise under Kitty, place shown under the title. */
+if (S && Array.isArray(S.lists) && !lsGet('pinit-seed-4')) {
+  const lx = S.lists.find(l => l && l.id === 'lisbon' && l.sample);
+  if (lx) {
+    if (!lx.where) lx.where = 'Lisbon';
+    if (Array.isArray(lx.info)) {
+      for (const i of lx.info) { if (i.label === "Where we're staying") i.label = 'Accommodation'; if (i.label === 'Flights') i.label = 'Travel'; }
+      if (!lx.info.some(i => i.label === 'Organiser')) lx.info.push({id:uid(), label:'Organiser', value:'Sam: 07700 900123\nJess: 07700 900456'});
+      const sw = lx.info.findIndex(i => i.label === 'Splitwise'), kt = lx.info.findIndex(i => i.label === 'Kitty');
+      if (sw >= 0 && kt > sw) { const [x] = lx.info.splice(sw, 1); lx.info.splice(lx.info.findIndex(i => i.label === 'Kitty') + 1, 0, x); }
+    }
+  }
+}
+lsSet('pinit-seed-4', '1');
 /* Someone arriving by invite link on the hosted copy starts with just the list they were invited to. */
 if (!S || !Array.isArray(S.lists)) S = window.PINIT_CONFIG && /^#join-/.test(location.hash) ? {lists:[]} : freshSeed();
 normalise(S); stampAdded(S); stampStatus(S);
@@ -1320,7 +1365,8 @@ const okDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
 const str = (v, n) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').slice(0, n || 400);
 function metaDoc(l) {
   return {name:l.name || 'Untitled', type:l.type, vis:['public', 'private'].includes(l.vis) ? l.vis : 'shared', desc:l.desc || '', colors:l.colors,
-    info:(l.info || []).map(i => ({id:i.id, label:i.label, value:i.value})), ownerId:l.ownerId || ME.id, created:l.created || nowISO(), order:l.pins.map(p => p.id)};
+    info:(l.info || []).map(i => ({id:i.id, label:i.label, value:i.value})), ownerId:l.ownerId || ME.id, created:l.created || nowISO(), order:l.pins.map(p => p.id),
+    when:l.when || '', where:l.where || '', cover:coverDoc(l.coverPh)};
 }
 function itemDoc(p) {
   return {kind:kindOf(p), name:p.name || '', cat:p.cat || '', area:p.area || '', lat:hasLoc(p) ? p.lat : null, lng:hasLoc(p) ? p.lng : null,
@@ -1444,7 +1490,7 @@ function applyLists(snap) {
     const next = {name:str(m.name, 80) || 'Untitled', type:Object.hasOwn(TYPE, m.type) && m.type !== 'all' ? m.type : 'trip', vis:['public', 'private'].includes(m.vis) ? m.vis : 'shared',
       desc:str(m.desc, 200), colors:Array.isArray(m.colors) && m.colors.length === 2 && m.colors.every(okColor) ? m.colors : PALETTES[0],
       info:(Array.isArray(m.info) ? m.info : []).slice(0, 30).filter(i => i && typeof i === 'object').map(i => ({id:str(i.id, 16).replace(/[^a-z0-9]/gi, '') || uid(), label:str(i.label, 60), value:str(i.value, 800)})),
-      ownerId:str(m.ownerId, 120), created:str(m.created, 12)};
+      ownerId:str(m.ownerId, 120), created:str(m.created, 12), when:str(m.when, 40), where:str(m.where, 60), coverPh:coverDoc(m.cover)};
     const canon = JSON.stringify({...next, order});
     const role = m._role === 'viewer' ? 'viewer' : 'editor';
     if (l.role !== role) { l.role = role; changed = true; if (role === 'viewer' && V.list === l.id) V.editList = false; }
@@ -1936,7 +1982,15 @@ function dateRange(items) {
 }
 const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'list';
 
+/* A list's own cover photo: an uploaded file on shared lists, a small saved copy on lists kept in this browser. */
+function coverDoc(c) {
+  if (!c || typeof c !== 'object') return null;
+  if (c.kind === 'asset' && typeof c.asset === 'string' && /^[\w\-./]{1,200}$/.test(c.asset)) return {kind:'asset', asset:c.asset};
+  if (c.kind === 'img' && typeof c.src === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(c.src) && c.src.length < 150000) return {kind:'img', src:c.src};
+  return null;
+}
 function cover(l) {
+  if (l.coverPh) { const c = coverDoc(l.coverPh); if (c) return c.kind === 'asset' ? `<img class="cv" src="${esc(STORE.assetUrl(c.asset))}" alt="">` : `<img class="cv" src="${c.src}" alt="">`; }
   const gid = 'g' + uid();
   const [a, b] = listColors(l);
   let grid = '';
@@ -2210,6 +2264,15 @@ function commitOrder() {
   if (next.length !== l.pins.length || next.map(p => p.id).join() === before) return;
   l.pins = next; save(); renderMain(); renderLibrary(); syncMap();
 }
+function tripWhenHTML(l, range, ed) {
+  if (V.editing === 'when') return `<form class="when-form" data-form="trip-when">
+    <label><span class="sr">Dates</span>${icon('cal')}<input name="when" value="${esc(l.when || range)}" placeholder="Dates, e.g. 12–14 May" maxlength="40"></label>
+    <label><span class="sr">Place</span>${icon('pin')}<input name="where" value="${esc(l.where || '')}" placeholder="Place, e.g. Lisbon" maxlength="60"></label>
+    <button type="submit" class="pill primary">Save</button><button type="button" class="pill" data-action="when-cancel">Cancel</button></form>`;
+  const when = l.when || range;
+  if (!when && !l.where) return ed ? `<button type="button" class="add-desc" data-action="edit-list-field" data-f="when">${icon('cal')} Add dates and place</button>` : '';
+  return `<div class="trip-when">${when ? `<span>${icon('cal')}${esc(when)}</span>` : ''}${l.where ? `<span>${icon('pin')}${esc(l.where)}</span>` : ''}${ed ? `<button type="button" class="pen" data-action="edit-list-field" data-f="when" aria-label="Edit dates and place" title="Edit dates and place">${icon('edit')}</button>` : ''}</div>`;
+}
 function listHTML() {
   const l = curList(); const items = currentItems();
   const range = dateRange(items);
@@ -2218,17 +2281,18 @@ function listHTML() {
   const isTrip = l.type === 'trip';
   return `<div class="top-grad" style="--a:${listColors(l)[1]}">
     <div class="list-hero">
-      <div class="cover lg">${cover(l)}</div>
+      <div class="cover-wrap"><div class="cover lg">${cover(l)}</div>${ed && l.id !== 'all' ? `<button type="button" class="cover-pen" data-action="cover-photo" aria-label="Change the cover photo" title="Use your own photo">${icon('edit')}</button>${l.coverPh ? `<button type="button" class="cover-rm" data-action="cover-remove" aria-label="Remove the cover photo" title="Remove photo">${icon('close')}</button>` : ''}` : ''}</div>
       <div class="hero-txt">
         <div class="eyebrow">${l.sample ? '<span class="tag-ex">Example</span>' : ''}${TYPE[l.type]}${l.id !== 'all' ? ` <span class="dot" style="opacity:.6">·</span> ${visIcon(l)} ${visLabel(l)}${fo ? ` <span class="dot" style="opacity:.6">·</span> by ${esc(ownerName(l))}` : ''}` : ''}</div>
         ${l.id !== 'all' && V.editing === 'name'
           ? `<input id="lnInput" class="ed-title" value="${esc(l.name)}" maxlength="60" aria-label="List name">`
           : `<h1>${esc(l.name)}${ed ? `<button type="button" class="pen" data-action="edit-list-field" data-f="name" aria-label="Rename list" title="Rename">${icon('edit')}</button>` : ''}</h1>`}
+        ${isTrip && l.id !== 'all' ? tripWhenHTML(l, range, ed) : ''}
         ${l.id !== 'all' && V.editing === 'desc'
           ? `<textarea id="ldInput" class="ed-desc" rows="2" maxlength="160" placeholder="What is this list for?" aria-label="List description">${esc(l.desc || '')}</textarea><span class="ed-hint">Enter to save · Esc to cancel</span>`
           : l.desc ? `<p class="desc${V.descOpen ? ' open' : ''}" data-action="desc-toggle">${esc(l.desc)}${ed ? `<button type="button" class="pen" data-action="edit-list-field" data-f="desc" aria-label="Edit description" title="Edit description">${icon('edit')}</button>` : ''}</p>`
           : ed ? `<button type="button" class="add-desc" data-action="edit-list-field" data-f="desc">${icon('edit')} Add a description</button>` : ''}
-        <div class="meta"><span class="avs">${people.map(n => avatar(n)).join('')}</span><span>${esc(people.join(', '))}</span>${ed ? `<button type="button" class="pen" data-action="edit-people" aria-label="Edit contributors" title="Add or remove people">${icon('edit')}</button>` : ''}<span class="dot">•</span><span>${items.length} item${items.length === 1 ? '' : 's'}</span>${range ? `<span class="dot">•</span><span>${range}</span>` : ''}</div>
+        <div class="meta"><span class="avs">${people.map(n => avatar(n)).join('')}</span><span>${esc(people.join(', '))}</span>${ed ? `<button type="button" class="pen" data-action="edit-people" aria-label="Edit contributors" title="Add or remove people">${icon('edit')}</button>` : ''}<span class="dot">•</span><span>${items.length} item${items.length === 1 ? '' : 's'}</span>${range && !isTrip ? `<span class="dot">•</span><span>${range}</span>` : ''}</div>
       </div>
     </div>
     <div class="actions">
@@ -2250,10 +2314,11 @@ function listHTML() {
     : `<div class="empty">${icon('list')}<span>${extrasOn() ? 'Nothing here yet. Add a place, a film, a book or anything else.' : 'Nothing here yet. Add your first place.'}</span><button type="button" class="pill primary" data-action="add-item">${icon('plus')} Add the first item</button>${l.type === 'trip' ? `<button type="button" class="pill" data-action="photo-import">${icon('photos')} Import trip photos</button>` : ''}</div>`}</div>`;
 }
 /* ---------- list-wide info (trip essentials, guide and wishlist notes) ---------- */
+const TRIP_ESSENTIALS = ['Accommodation', 'Travel', 'Kitty', 'Splitwise', 'Organiser'];
 const INFO_CFG = {
   trip:{title:'Trip essentials', sub:'Set by the organiser for everyone on the trip',
-    empty:'Put what the whole group needs in one place: the Splitwise link, where you are staying, flight times.',
-    sugg:['Splitwise', "Where we're staying", 'Flights', 'Group chat', 'Kitty', 'Emergency contact']},
+    empty:'Put what the whole group needs in one place: where you are staying, how you are getting there, the kitty, the Splitwise link and the organisers\' numbers.',
+    sugg:[...TRIP_ESSENTIALS, 'Group chat', 'Emergency contact']},
   guide:{title:'Good to know', sub:'Shown at the top of this list',
     empty:'Add anything that applies to the whole list, like how to get there, where to watch, or when you meet.',
     sugg:['Getting there', 'Where to watch', 'Next meeting', 'Group chat', 'Good to know']},
@@ -2281,8 +2346,8 @@ function infoCardHTML(l) {
     <div class="info-body">
       ${items.length
         ? `<dl class="info-list">${items.map(it => { const u = firstUrl(it.value); return `<div class="info-row"><dt>${esc(it.label)}</dt><dd><span class="info-val">${linkify(it.value)}</span>${u ? `<button type="button" class="icon-btn xs" data-action="copy-text" data-text="${esc(u)}" aria-label="Copy link" title="Copy link">${icon('copy')}</button>` : ''}</dd></div>`; }).join('')}</dl>`
-        : `<p class="info-empty">${cfg.empty}</p><div class="info-sugg">${cfg.sugg.slice(0, 4).map(s => `<button type="button" class="chip" data-action="info-edit" data-id="${l.id}" data-add="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>`}
-      <div class="info-foot"><span>${l.type === 'trip' ? `Organiser: ${esc(ownerName(l))}. ` : ''}${cfg.sub}.</span>${ed ? `<button type="button" class="pill sm" data-action="info-edit" data-id="${l.id}">${icon('edit')} ${items.length ? 'Edit' : 'Add details'}</button>` : ''}</div>
+        : `<p class="info-empty">${cfg.empty}</p><div class="info-sugg">${cfg.sugg.slice(0, l.type === 'trip' ? 5 : 4).map(s => `<button type="button" class="chip" data-action="info-edit" data-id="${l.id}" data-add="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>`}
+      <div class="info-foot"><span>${l.type === 'trip' && !items.some(i => i.label === 'Organiser') ? `Organiser: ${esc(ownerName(l))}. ` : ''}${cfg.sub}.</span>${ed ? `<button type="button" class="pill sm" data-action="info-edit" data-id="${l.id}">${icon('edit')} ${items.length ? 'Edit' : 'Add details'}</button>` : ''}</div>
     </div>
   </details>`;
 }
@@ -2297,7 +2362,10 @@ function openInfoForm(l, addLabel) {
   const cfg = INFO_CFG[l.type]; if (!cfg) return;
   const items = (l.info || []).map(i => ({...i}));
   let focusId = null;
-  if (addLabel && !items.some(i => i.label === addLabel)) { const it = {id:uid(), label:addLabel, value:''}; items.push(it); focusId = it.id; }
+  if (!items.length && l.type === 'trip') {
+    for (const lab of TRIP_ESSENTIALS) { const it = {id:uid(), label:lab, value:''}; items.push(it); if (lab === addLabel || !focusId) focusId = it.id; }
+    if (addLabel && !TRIP_ESSENTIALS.includes(addLabel)) { const it = {id:uid(), label:addLabel, value:''}; items.push(it); focusId = it.id; }
+  } else if (addLabel && !items.some(i => i.label === addLabel)) { const it = {id:uid(), label:addLabel, value:''}; items.push(it); focusId = it.id; }
   if (!items.length) { const it = {id:uid(), label:'', value:''}; items.push(it); }
   openModal(`<form data-form="info" data-id="${l.id}"><h2>${cfg.title}</h2>
     <p class="sub">${cfg.sub}. Links you paste become tappable.</p>
@@ -3760,9 +3828,13 @@ const ACTIONS = {
   'edit-list-field': t => {
     if (!canEdit(getList(V.list))) return;
     V.editing = t.dataset.f; renderMain();
+    if (V.editing === 'when') { const w = $('.when-form input'); if (w) w.focus(); return; }
     const el = $(V.editing === 'name' ? '#lnInput' : '#ldInput');
     if (el) { el.focus(); const n = el.value.length; el.setSelectionRange(n, n); if (V.editing === 'name') el.select(); }
   },
+  'when-cancel': () => { V.editing = null; renderMain(); },
+  'cover-photo': () => { const l = getList(V.list); if (!l || !canEdit(l)) return; V.photoFor = 'cover:' + l.id; $('#photoInput').click(); },
+  'cover-remove': () => { const l = getList(V.list); if (!l || !canEdit(l)) return; l.coverPh = null; save(); renderMain(); renderLibrary(); toast('Cover photo removed'); },
   'edit-people': () => { const l = getList(V.list); if (!l || !canEdit(l)) return; openModal(shareHTML(l), '#invName'); },
   'remove-person': t => {
     const l = getList(t.dataset.id); const who = t.dataset.name; if (!l || !who) return;
@@ -3869,6 +3941,14 @@ document.addEventListener('submit', async e => {
   e.preventDefault();
   const fd = new FormData(f);
   const kind = f.dataset.form;
+  if (kind === 'trip-when') {
+    const l = getList(V.list); V.editing = null;
+    if (l && canEdit(l)) {
+      const w = String(fd.get('when') || '').trim().slice(0, 40), pl = String(fd.get('where') || '').trim().slice(0, 60);
+      l.when = w === dateRange(l.pins.map(p => ({p}))) ? '' : w; l.where = pl; save();
+    }
+    renderMain(); renderLibrary(); return;
+  }
   if (kind === 'pin') {
     const name = String(fd.get('name') || '').trim(); if (!name) return;
     const data = {name, cat:fd.get('cat') || 'food', area:String(fd.get('area') || '').trim(), date:fd.get('date') || '',
@@ -3914,7 +3994,7 @@ document.addEventListener('submit', async e => {
   } else if (kind === 'info') {
     const l = getList(f.dataset.id); if (!l) return;
     l.info = [...f.querySelectorAll('.info-edit-row')].map(r => ({id:uid(), label:r.querySelector('.ie-label').value.trim(), value:r.querySelector('.ie-value').value.trim()}))
-      .filter(i => i.label || i.value).map(i => ({...i, label:i.label || 'Note'}));
+      .filter(i => i.value).map(i => ({...i, label:i.label || 'Note'}));
     V.infoClosed.delete(l.id); V.infoOpen.add(l.id);
     save(); closeModal(); renderMain(); toast('Saved');
   } else if (kind === 'manual-item') {
@@ -4096,7 +4176,21 @@ $('#q').addEventListener('input', e => {
   }, 180);
 });
 $('#photoInput').addEventListener('change', async e => {
-  const id = V.photoFor; const fp = findPin(id); const files = [...e.target.files]; e.target.value = '';
+  const id = V.photoFor; const files = [...e.target.files]; e.target.value = '';
+  if (String(id || '').startsWith('cover:')) {
+    const l = getList(id.slice(6)); if (!l || !files.length || !canEdit(l)) return;
+    toast('Adding cover photo');
+    let ph = null;
+    if (l.remote && STORE.assets) {
+      const c = await fileCanvas(files[0], 900); const b = c && await canvasBlob(c, .82);
+      if (b) try { const r = await STORE.assets.upload(b, {type:'image/jpeg'}); ph = {kind:'asset', asset:r.id}; } catch (err) {}
+    }
+    if (!ph) { const c = await fileCanvas(files[0], 360); if (c) ph = {kind:'img', src:c.toDataURL('image/jpeg', .72)}; }
+    if (!ph) { toast('That photo could not be read.'); return; }
+    l.coverPh = ph; save(); renderMain(); renderLibrary(); toast('Cover photo updated');
+    return;
+  }
+  const fp = findPin(id);
   if (!fp || !files.length) return;
   const n = Math.min(files.length, 12, photoRoom(fp.p, fp.l));
   if (!n) { toast('This pin already has as many photos as a shared list can hold here.'); return; }
