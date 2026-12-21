@@ -815,11 +815,23 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .chat-form input:focus{border-color:var(--accent)}
 .chat-form .btn-accent{height:42px}
 @media (max-width:860px){.chat{height:min(86dvh,700px)}.actions .chat-btn{overflow:visible}}
+
+/* "Your lists" folds away on wide screens */
+.lib-toggle{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:600 13px var(--f-body);cursor:pointer;white-space:nowrap}
+.lib-toggle .ic{width:16px;height:16px}
+.lib-toggle.on{background:var(--sel);border-color:var(--sel)}
+@media (min-width:861px){
+  body.lib-closed .app{grid-template-columns:minmax(340px,430px) minmax(0,1fr)}
+  body.lib-closed .library{display:none}
+  body.lib-closed .main{grid-column:1}
+  body.lib-closed .mapwrap,body.lib-closed .detail{grid-column:2}
+}
+@media (max-width:860px){.lib-toggle{display:none}}
 </style>
 
 <div class="app" id="app">
   <header class="topbar">
-    <div class="brand"><span class="mark"></span><span>PinIt</span></div>
+    <div class="brand"><span class="mark"></span><span>PinIt</span></div><button type="button" class="lib-toggle" id="libToggle" data-action="lib-toggle"></button>
     <label class="search" for="q"><span id="searchIc"></span><input id="q" type="search" placeholder="Search your lists" autocomplete="off" aria-label="Search your lists"></label>
     <div class="top-right"><button class="acct-btn" type="button" data-action="account" id="acctBtn" hidden></button><button class="sync-chip" type="button" data-action="settings" id="syncChip"></button><button class="icon-btn" type="button" data-action="settings" title="Settings" aria-label="Settings" id="keyBtn"></button></div>
   </header>
@@ -914,6 +926,7 @@ const ICONS = {
   updown:'M8 9l4-4 4 4M8 15l4 4 4-4',
   check:'M5 12l5 5L20 7',
   chev:'M6 9l6 6 6-6',
+  panel:'M4 5h16v14H4zM9 5v14',
   film:'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4',
   tv:'M3 6h18v12H3zM8 21h8M12 18v3',
   book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h11',
@@ -1189,7 +1202,7 @@ if (!S || !Array.isArray(S.lists)) S = window.PINIT_CONFIG && /^#join-/.test(loc
 normalise(S); stampAdded(S); stampStatus(S);
 if (seeded3) { try { localStorage.setItem(STORE_KEY, JSON.stringify({lists:S.lists.filter(l => !l.remote)})); } catch (e) {} }
 
-const V = {list:S.lists[0] ? S.lists[0].id : 'all', editLib:false, editList:false, editing:null, sel:null, detail:false, playing:false, drop:false, q:'', filter:'all', tab:'list', route:true, stFilter:'all', replay:false, rp:0, pi:null,
+const V = {libOpen:false, list:S.lists[0] ? S.lists[0].id : 'all', editLib:false, editList:false, editing:null, sel:null, detail:false, playing:false, drop:false, q:'', filter:'all', tab:'list', route:true, stFilter:'all', replay:false, rp:0, pi:null,
   delConfirm:false, mapKey:'', mapScope:'', mainScope:'', dropIds:null, photoFor:null, infoClosed:new Set(), infoOpen:new Set()};
 let MAP = null;
 
@@ -1965,6 +1978,10 @@ function photoHTML(ph) {
 function render() {
   if (V.list !== 'all' && !getList(V.list)) V.list = S.lists[0] ? S.lists[0].id : 'all';
   document.body.dataset.tab = V.tab;
+  /* Wide screens: "Your lists" folds away to give the list, map and pin more room, and comes back with one click. */
+  document.body.classList.toggle('lib-closed', !V.libOpen);
+  const lt = $('#libToggle');
+  if (lt) { lt.innerHTML = `${icon('panel')}<span>${V.libOpen ? 'Hide lists' : 'Your lists'}</span>`; lt.setAttribute('aria-expanded', String(V.libOpen)); lt.classList.toggle('on', V.libOpen); }
   updateMini();
   renderLibrary(); renderMain(); renderDetail(); renderMapTools(); renderNav(); syncMap(); renderReplay();
 }
@@ -3623,7 +3640,8 @@ function toast(msg, undo) {
 
 /* ---------- actions ---------- */
 const ACTIONS = {
-  'open-list': t => { V.list = t.dataset.id; V.q = ''; V.editList = false; V.editing = null; V.stFilter = 'all'; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } $('#q').value = ''; stopPlay(); V.sel = null; V.detail = false; if (isMobile()) V.tab = 'list'; endDrop(); render(); },
+  'lib-toggle': () => { V.libOpen = !V.libOpen; render(); afterMapShown(); },
+  'open-list': t => { if (V.libOpen && !isMobile()) { V.libOpen = false; setTimeout(afterMapShown, 0); } V.list = t.dataset.id; V.q = ''; V.editList = false; V.editing = null; V.stFilter = 'all'; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } $('#q').value = ''; stopPlay(); V.sel = null; V.detail = false; if (isMobile()) V.tab = 'list'; endDrop(); render(); },
   'filter': t => { V.filter = t.dataset.f; renderLibrary(); },
   'select-pin': t => pickPin(t.dataset.id),
   'close-detail': () => { V.detail = false; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } renderDetail(); },
