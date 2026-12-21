@@ -872,8 +872,9 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .lib-when.fresh{color:#C8452F;display:inline-flex;align-items:center;gap:4px}
 .lib-when.fresh::before{content:"";width:6px;height:6px;border-radius:50%;background:#E8604C}
 .lib-order{font-weight:600}
-.act-card{margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.act-head{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;list-style:none;font-size:13px;min-width:0}
+.act-card{margin:2px 20px 14px;border:1px solid #D3DEEB;border-radius:12px;background:#EEF3F9}
+.act-card .act-row{border-top-color:#D3DEEB}
+.act-head{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;list-style:none;font-size:13px;min-width:0}
 .act-head::-webkit-details-marker{display:none}
 .act-head>.ic{width:16px;height:16px;flex:none;color:var(--accent,#1E3A5F)}
 .act-title{font-weight:700;flex:none}
@@ -882,7 +883,7 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .act-ago{color:var(--muted)}
 .act-card[open] .act-latest{visibility:hidden}
 .act-card[open] .info-chev{transform:rotate(180deg)}
-.act-body{padding:0 12px 10px}
+.act-body{padding:0 14px 12px}
 .act-list{list-style:none;margin:0;padding:0;max-height:280px;overflow:auto}
 .act-row{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
 .act-row:first-child{border-top:0}
@@ -1120,6 +1121,13 @@ function LISBON_LOG() {
     {id:'a5', at:t('2025-04-21T08:15:00'), by:'Jess', text:'added Castelo de São Jorge', hidden:false},
     {id:'a6', at:t('2025-04-20T20:02:00'), by:'You', text:'added Time Out Market Lisboa', hidden:false}];
 }
+function GUIDE_LOG() {
+  const t = d => Date.parse(d);
+  return [
+    {id:'g1', at:t('2025-07-19T18:20:00'), by:'Inês', text:'added Pensão Amor', hidden:false},
+    {id:'g2', at:t('2025-07-02T10:05:00'), by:'Inês', text:'added 3 photos to Miradouro da Senhora do Monte', hidden:false},
+    {id:'g3', at:t('2025-06-11T13:40:00'), by:'Inês', text:'updated the description', hidden:false}];
+}
 function seed() {
   const ph = (...s) => s.map(n => ({kind:'sample', seed:n}));
   return {lists:[
@@ -1161,7 +1169,7 @@ function seed() {
       newItem({kind:'book', name:'The Thursday Murder Club', year:'2020', creator:'Richard Osman', by:'Priya', note:'Up next.'}),
       newItem({kind:'book', name:'Night Train to Lisbon', year:'2004', creator:'Pascal Mercier', by:'Priya', note:'Loved this. Perfect before a trip to Lisbon.'})
     ]},
-    {id:'localguide', name:'Lisbon like a local', type:'guide', vis:'public', by:'Inês', collab:[], colors:['#CFEBDD','#8CCAAE'],
+    {id:'localguide', name:'Lisbon like a local', type:'guide', vis:'public', by:'Inês', log:GUIDE_LOG(), collab:[], colors:['#CFEBDD','#8CCAAE'],
      desc:'Where I send friends when they visit. A public guide by Inês that you can save from.',
      info:[
       {id:uid(), label:'Best time', value:'April to June, or late September. August is hot and crowded.'},
@@ -1329,6 +1337,8 @@ if (S && Array.isArray(S.lists) && !lsGet('pinit-seed-4')) {
 }
 lsSet('pinit-seed-4', '1');
 if (S && Array.isArray(S.lists) && !lsGet('pinit-seed-5')) { const lx = S.lists.find(l => l && l.id === 'lisbon' && l.sample); if (lx && !lx.log) lx.log = LISBON_LOG(); }
+if (S && Array.isArray(S.lists) && !lsGet('pinit-seed-6')) { const g = S.lists.find(l => l && l.id === 'localguide' && l.sample); if (g && !g.log) g.log = GUIDE_LOG(); }
+lsSet('pinit-seed-6', '1');
 lsSet('pinit-seed-5', '1');
 /* Someone arriving by invite link on the hosted copy starts with just the list they were invited to. */
 if (!S || !Array.isArray(S.lists)) S = window.PINIT_CONFIG && /^#join-/.test(location.hash) ? {lists:[]} : freshSeed();
@@ -1771,7 +1781,6 @@ function activityHTML(l) {
   if (!l || l.id === 'all') return '';
   const all = activityOf(l); const own = ownsList(l);
   const list = own ? all : all.filter(e => !e.hidden);
-  if (!list.length && !own) return '';
   const first = list[0]; const editing = V.actEdit === l.id;
   const line = e => `<b>${esc(e.who)}</b> ${esc(e.text)}`;
   const open = V.actOpen.has(l.id);
@@ -1780,7 +1789,7 @@ function activityHTML(l) {
       <span class="act-latest">${first ? `${line(first)} <span class="act-ago">· ${whenShort(first.at)}</span>` : 'Nothing yet'}</span><span class="info-chev">${icon('chev')}</span></summary>
     <div class="act-body">
       ${list.length ? `<ol class="act-list">${list.map(e => `<li class="act-row${e.hidden ? ' is-hidden' : ''}">${avatar(e.who)}<span class="act-txt">${line(e)}<small>${whenShort(e.at)}${e.hidden ? ' · Hidden from everyone else' : ''}</small></span>${editing ? `<span class="act-btns"><button type="button" class="icon-btn xs" data-action="act-hide" data-id="${esc(String(e.id))}" data-src="${e.src}" aria-label="${e.hidden ? 'Show this to others' : 'Hide this from others'}" title="${e.hidden ? 'Show to others' : 'Hide from others'}">${icon(e.hidden ? 'eyeOff' : 'eye')}</button><button type="button" class="icon-btn xs" data-action="act-del" data-id="${esc(String(e.id))}" data-src="${e.src}" aria-label="Delete this entry" title="Delete">${icon('trash')}</button></span>` : ''}</li>`).join('')}</ol>`
-        : `<p class="info-empty">Changes to this list will show here: new additions, photos, notes and edits.</p>`}
+        : `<p class="info-empty">${own ? 'Changes to this list will show here: new additions, photos, notes and edits.' : `When ${esc(ownerName(l))} changes this list, you'll see it here.`}</p>`}
       ${own && list.length ? `<div class="info-foot"><span>${editing ? 'Hide anything you don’t want others on the list to see, or delete it.' : 'Everyone on the list sees this, except entries you hide.'}</span><button type="button" class="pill sm${editing ? ' primary' : ''}" data-action="act-edit">${editing ? `${icon('check')} Done` : `${icon('edit')} Edit`}</button></div>` : ''}
     </div>
   </details>`;
