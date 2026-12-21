@@ -1630,6 +1630,7 @@ function applyItems(listId, snap) {
   if (changed) { applyNames(); resolveNames(); softRender(); }
 }
 /* Compare what is in memory with what the store last held, and write only what changed. */
+const GONE = new Set();
 function syncOut() {
   for (const l of S.lists) if (l.remote) for (const p of l.pins) if ((p.priv || '') !== (PRIV[p.id] || '')) setPriv(p.id, p.priv || '');
   if (!STORE.canWrite) return;
@@ -1651,6 +1652,9 @@ function syncOut() {
   }
   for (const [id, sh] of [...STORE.shadow]) {
     if (S.lists.some(l => l.id === id && l.remote)) continue;
+    /* A list missing from this browser is only deleted online if the person deleted it or made it private. */
+    if (!GONE.has(id)) { dropRemote(id); continue; }
+    GONE.delete(id);
     for (const k of sh.items.keys()) del('lists/' + id + '/items/' + k);
     del('lists/' + id); dropRemote(id);
   }
@@ -1678,6 +1682,7 @@ async function makeRemote(l, vis) {
   return true;
 }
 function makeLocal(l) {
+  if (l.remote) GONE.add(l.id);
   Object.assign(l, {remote:false, vis:'private', collab:[]});
   save();
 }
@@ -1708,7 +1713,7 @@ const chatUnread = l => { if (!chatOn(l)) return false; const t = CHAT.latest.ge
 /* ---------- list activity: a running record of changes, shown on each list ---------- */
 function snapOf(l) {
   const pins = new Map();
-  for (const p of l.pins || []) pins.set(p.id, {name:p.name || 'an item', note:p.note || '', status:p.status || '', date:p.date || '', photos:(p.photos || []).length, mem:(p.memories || []).length});
+  for (const p of l.pins || []) pins.set(p.id, {kind:kindOf(p), name:p.name || 'an item', note:p.note || '', status:p.status || '', date:p.date || '', photos:(p.photos || []).length, mem:(p.memories || []).length});
   return {name:l.name || '', desc:l.desc || '', info:JSON.stringify(l.info || []), when:l.when || '', where:l.where || '',
     cover:l.coverPh ? (l.coverPh.asset || (l.coverPh.src || '').length) : '', vis:l.vis || '', order:(l.pins || []).map(p => p.id).join(), pins};
 }
@@ -1725,7 +1730,7 @@ function diffEvents(a, b, l) {
     if (y.photos > x.photos) ev.push(`added ${y.photos - x.photos === 1 ? 'a photo' : (y.photos - x.photos) + ' photos'} to ${y.name}`);
     if (y.mem > x.mem) ev.push(`added a note to ${y.name}`);
     if (y.note !== x.note && y.note) ev.push(`edited the notes on ${y.name}`);
-    if (y.status !== x.status && y.status) ev.push(`marked ${y.name} as ${y.status === 'been' ? 'been' : 'want to go'}`);
+    if (y.status !== x.status && y.status) ev.push(`marked ${y.name} as ${ST_LABEL[y.kind][y.status === 'been' ? 1 : 0].toLowerCase()}`);
     if (y.date !== x.date && y.date) ev.push(`set a date for ${y.name}`);
     if (y.name !== x.name) ev.push(`renamed ${x.name} to ${y.name}`);
   }
@@ -2467,12 +2472,12 @@ function removeList(id) {
     }, () => toast('Could not leave the list. Try again.'));
     return;
   }
-  S.lists.splice(idx, 1); stopPlay();
+  S.lists.splice(idx, 1); stopPlay(); if (l.remote) GONE.add(l.id);
   if (V.sel && l.pins.some(p => p.id === V.sel)) { V.sel = null; V.detail = false; }
   if (V.list === id) { V.list = 'all'; V.editList = false; }
   if (!S.lists.length) V.editLib = false;
   save(); render();
-  toast(`Deleted ${l.name}`, () => { S.lists.splice(Math.min(idx, S.lists.length), 0, l); save(); render(); });
+  toast(`Deleted ${l.name}`, () => { S.lists.splice(Math.min(idx, S.lists.length), 0, l); GONE.delete(l.id); save(); render(); });
 }
 function commitOrder() {
   const l = getList(V.list); if (!l) return;
@@ -2672,7 +2677,7 @@ let addT = 0, addSeq = 0;
 function openAdd(kind) {
   if (!myLists().length) { openModal(newListHTML(), '#nlName'); toast('Create a list first.'); return; }
   const def = V.list !== 'all' && canEdit(getList(V.list)) ? V.list : myLists()[0].id;
-  V.add = {listId:def, kind:kind || 'place', q:'', status:'idle', results:[], note:'', added:new Set()};
+  V.add = {listId:def, kind:kind || (extrasOn() && mediaKind(getList(def))) || 'place', q:'', status:'idle', results:[], note:'', added:new Set()};
   openModal(addHTML(), V.add.kind === 'other' ? '#miTitle-other' : '#addQ');
 }
 function manualForm(kind) {
@@ -2757,7 +2762,7 @@ async function runAddSearch() {
 }
 function addMediaToList(r) {
   const a = V.add; const l = a && getList(a.listId); if (!l) return null;
-  const p = newItem({kind:r.kind, name:r.title, year:r.year || '', creator:r.creator || '', cover:r.cover || '', blurb:r.blurb || '', link:r.link || '', extId:r.extId || '', added:nowISO(), status:l.type === 'wishlist' ? 'want' : ''});
+  const p = newItem({kind:r.kind, name:r.title, year:r.year || '', creator:r.creator || '', cover:r.cover || '', blurb:r.blurb || '', link:r.link || '', extId:r.extId || '', added:nowISO(), status:l.type === 'wishlist' || mediaKind(l) ? 'want' : ''});
   l.pins.push(p); V.stFilter = 'all'; save();
   if (V.list !== 'all' && V.list !== l.id) { V.list = l.id; V.q = ''; $('#q').value = ''; V.sel = null; V.detail = false; V.editList = false; }
   renderLibrary(); renderMain(); renderMapTools(); renderNav(); syncMap();
@@ -2816,9 +2821,19 @@ function openPhotoViewer(id, i) {
       <button type="button" class="ghost" data-action="modal-close">Close</button></div>`);
 }
 /* Lists with nothing that has a place (films, books, shows) need no map: list and details only. */
+/* What a list is made of: one kind of thing (books, films, shows), or null when mixed or places. An empty list goes by its name. */
+function mediaKind(l) {
+  if (!l || l.id === 'all') return null;
+  if (l.pins.length) { const k = kindOf(l.pins[0]); return k !== 'place' && k !== 'other' && l.pins.every(p => kindOf(p) === k) ? k : null; }
+  const n = String(l.name || '').toLowerCase();
+  if (/\b(books?|reading|novels?|to read)\b/.test(n)) return 'book';
+  if (/\b(tv|series|shows?|box ?sets?)\b/.test(n)) return 'tv';
+  if (/\b(films?|movies?|cinema)\b/.test(n)) return 'film';
+  return null;
+}
 function noMap() {
   if (isMobile() || V.q) return false;
-  const l = curList(); return !!l && l.id !== 'all' && l.pins.length > 0 && !l.pins.some(p => isPlace(p));
+  const l = curList(); return !!l && l.id !== 'all' && (l.pins.length > 0 ? !l.pins.some(p => isPlace(p)) : !!mediaKind(l));
 }
 function renderDetail() {
   const d = $('#detail'); const f = V.sel && findPin(V.sel);
@@ -3508,10 +3523,12 @@ const statusMark = p => p.status === 'been' ? `<span class="st been" title="${ST
 function statusFilterHTML(l) {
   if (l.id === 'all' || V.editList) return '';
   const w = l.pins.filter(p => p.status === 'want').length, b = l.pins.filter(p => p.status === 'been').length;
-  if (!(w && b) && V.stFilter === 'all') return '';
+  const mk = mediaKind(l);
+  if (!(w && b) && V.stFilter === 'all' && !(mk && l.pins.length)) return '';
   const places = l.pins.every(isPlace);
+  const [wl, bl] = places ? ST_LABEL.place : mk === 'book' ? ['To read', 'Read'] : mk ? ['To watch', 'Watched'] : ST_LABEL.other;
   const chip = (k, t, n) => `<button type="button" class="chip ${V.stFilter === k ? 'on' : ''}" data-action="st-filter" data-s="${k}" aria-pressed="${V.stFilter === k}">${t}<b>${n}</b></button>`;
-  return `<div class="st-filter">${chip('all', 'All', l.pins.length)}${chip('want', places ? 'Want to go' : 'To do', w)}${chip('been', places ? 'Been' : 'Done', b)}</div>`;
+  return `<div class="st-filter">${chip('all', 'All', l.pins.length)}${chip('want', wl, w)}${chip('been', bl, b)}</div>`;
 }
 /* Trips group their stops by day. */
 function rowsHTML(l, items) {
@@ -4225,12 +4242,12 @@ document.addEventListener('submit', async e => {
       if (nick) { try { await saveNameNow(nick); } catch (e) { vis = 'private'; } } else vis = 'private';
     }
     const remote = STORE.on && STORE.canWrite && (vis !== 'private' || accountOn());
-    const l = {id:remote ? rid() : uid(), name, type:fd.get('type') || 'trip', vis, collab:[], desc:String(fd.get('desc') || '').trim(), colors:PALETTES[S.lists.length % PALETTES.length], pins:[], info:[], remote, created:nowISO()};
+    const l = {id:remote ? rid() : uid(), name, type:(t => (t === 'trip' && mediaKind({name, pins:[]})) ? 'wishlist' : t)(fd.get('type') || 'trip'), vis, collab:[], desc:String(fd.get('desc') || '').trim(), colors:PALETTES[S.lists.length % PALETTES.length], pins:[], info:[], remote, created:nowISO()};
     if (remote) l.ownerId = ME.id;
     S.lists.unshift(l); save(); closeModal();
     Object.assign(V, {list:l.id, q:'', sel:null, detail:false, filter:'all', stFilter:'all'}); $('#q').value = ''; stopPlay();
     if (isMobile()) V.tab = 'list';
-    render(); toast('List created. Add your first pin.'); nudgeSignIn(remote ? 'share' : 'list');
+    render(); toast('List created. Add your first item.'); nudgeSignIn(remote ? 'share' : 'list');
   } else if (kind === 'info') {
     const l = getList(f.dataset.id); if (!l) return;
     l.info = [...f.querySelectorAll('.info-edit-row')].map(r => ({id:uid(), label:r.querySelector('.ie-label').value.trim(), value:r.querySelector('.ie-value').value.trim()}))
