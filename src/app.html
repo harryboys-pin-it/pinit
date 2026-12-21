@@ -3771,7 +3771,7 @@ function toast(msg, undo) {
 /* ---------- actions ---------- */
 const ACTIONS = {
   'lib-toggle': () => { V.libOpen = !V.libOpen; render(); afterMapShown(); },
-  'open-list': t => { if (V.libOpen && !isMobile()) { V.libOpen = false; setTimeout(afterMapShown, 0); } V.list = t.dataset.id; V.q = ''; V.editList = false; V.editing = null; V.stFilter = 'all'; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } $('#q').value = ''; stopPlay(); V.sel = null; V.detail = false; if (isMobile()) V.tab = 'list'; endDrop(); render(); },
+  'open-list': t => { V.list = t.dataset.id; V.q = ''; V.editList = false; V.editing = null; V.stFilter = 'all'; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } $('#q').value = ''; stopPlay(); V.sel = null; V.detail = false; if (isMobile()) V.tab = 'list'; endDrop(); render(); },
   'filter': t => { V.filter = t.dataset.f; renderLibrary(); },
   'select-pin': t => pickPin(t.dataset.id),
   'close-detail': () => { V.detail = false; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } renderDetail(); },
