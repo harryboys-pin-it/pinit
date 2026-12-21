@@ -882,6 +882,27 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .lib-when.fresh{color:#C8452F;display:inline-flex;align-items:center;gap:4px}
 .lib-when.fresh::before{content:"";width:6px;height:6px;border-radius:50%;background:#E8604C}
 .lib-order{font-weight:600}
+.act-card{margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.act-head{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;list-style:none;font-size:13px;min-width:0}
+.act-head::-webkit-details-marker{display:none}
+.act-head>.ic{width:16px;height:16px;flex:none;color:var(--accent,#1E3A5F)}
+.act-title{font-weight:700;flex:none}
+.act-latest{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:color-mix(in srgb,var(--fg) 75%,transparent)}
+.act-latest b{font-weight:600;color:var(--fg)}
+.act-ago{color:var(--muted)}
+.act-card[open] .act-latest{visibility:hidden}
+.act-card[open] .info-chev{transform:rotate(180deg)}
+.act-body{padding:0 12px 10px}
+.act-list{list-style:none;margin:0;padding:0;max-height:280px;overflow:auto}
+.act-row{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.act-row:first-child{border-top:0}
+.act-row .av{flex:none;margin-top:1px}
+.act-txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.act-txt b{font-weight:600}
+.act-txt small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+.act-row.is-hidden .act-txt{opacity:.5}
+.act-btns{display:flex;gap:2px;flex:none}
+.act-card .info-foot{margin-top:6px}
 </style>
 
 <div class="app" id="app">
@@ -981,7 +1002,7 @@ const ICONS = {
   updown:'M8 9l4-4 4 4M8 15l4 4 4-4',
   check:'M5 12l5 5L20 7',
   chev:'M6 9l6 6 6-6',
-  panel:'M4 5h16v14H4zM9 5v14', cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', panelHide:'M4 5h16v14H4zM9 5v14M16.5 9l-3 3 3 3', panelShow:'M4 5h16v14H4zM9 5v14M13.5 9l3 3-3 3',
+  panel:'M4 5h16v14H4zM9 5v14', cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', eyeOff:'M3 3l18 18M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2', activity:'M3 12h4l3-8 4 16 3-8h4', panelHide:'M4 5h16v14H4zM9 5v14M16.5 9l-3 3 3 3', panelShow:'M4 5h16v14H4zM9 5v14M13.5 9l3 3-3 3',
   film:'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4',
   tv:'M3 6h18v12H3zM8 21h8M12 18v3',
   book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h11',
@@ -1089,10 +1110,20 @@ function hash(a, b, c) {
 function P(name, c, area, lat, lng, extra = {}) {
   return {id:uid(), name, cat:c, area, lat, lng, date:'', note:'', priv:'', tags:[], photos:[], memories:[], by:'You', ...extra};
 }
+function LISBON_LOG() {
+  const t = d => Date.parse(d);
+  return [
+    {id:'a1', at:t('2025-05-15T09:12:00'), by:'Jess', text:'added a note to Time Out Market Lisboa', hidden:false},
+    {id:'a2', at:t('2025-05-14T21:40:00'), by:'Sam', text:'added 2 photos to Park', hidden:false},
+    {id:'a3', at:t('2025-05-13T16:05:00'), by:'You', text:'marked Castelo de São Jorge as been', hidden:false},
+    {id:'a4', at:t('2025-05-02T19:30:00'), by:'Sam', text:'updated the trip essentials', hidden:false},
+    {id:'a5', at:t('2025-04-21T08:15:00'), by:'Jess', text:'added Castelo de São Jorge', hidden:false},
+    {id:'a6', at:t('2025-04-20T20:02:00'), by:'You', text:'added Time Out Market Lisboa', hidden:false}];
+}
 function seed() {
   const ph = (...s) => s.map(n => ({kind:'sample', seed:n}));
   return {lists:[
-    {id:'lisbon', name:'Lisbon, May 2025', where:'Lisbon', type:'trip', vis:'shared', collab:['Sam','Jess'], colors:['#F8DCCB','#EFA785'],
+    {id:'lisbon', name:'Lisbon, May 2025', where:'Lisbon', log:LISBON_LOG(), type:'trip', vis:'shared', collab:['Sam','Jess'], colors:['#F8DCCB','#EFA785'],
      desc:'Long weekend with Sam and Jess. Everyone adds their own photos and notes to each stop.',
      info:[
       {id:uid(), label:'Accommodation', value:'Apartment on Rua da Rosa, Bairro Alto. Check in from 3pm. Door code is in the group chat.'},
@@ -1248,18 +1279,21 @@ function save() { noteTouched(); saveLocal(); if (STORE.on) syncOut(); if (STORE
 let S = load();
 /* When each list last changed: lists here are stamped when something in them changes; shared lists also use the server's times. */
 const SIGS = new Map();
+const ACT = {cache:new Map(), loading:new Set()};
+const SNAPS = new Map();
 function sigOf(l) {
   return JSON.stringify([l.name, l.desc, l.info, l.when, l.where, l.coverPh ? (l.coverPh.asset || (l.coverPh.src || '').length) : 0, l.vis, l.collab,
     (l.pins || []).map(p => [p.id, p.name, p.note, p.priv, p.status, p.date, (p.photos || []).length, (p.memories || []).length, p.tags])]);
 }
 function noteTouched() {
   const now = Date.now();
-  for (const l of (S && S.lists) || []) { const g = sigOf(l), o = SIGS.get(l.id); if (o !== undefined && o !== g) l.touched = now; SIGS.set(l.id, g); }
+  for (const l of (S && S.lists) || []) { const g = sigOf(l), o = SIGS.get(l.id); if (o !== undefined && o !== g) { l.touched = now; if (typeof recordActivity === 'function') recordActivity(l); } else if (o === undefined && typeof resetSnap === 'function') resetSnap(l); SIGS.set(l.id, g); }
 }
 const dayMs = d => (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) ? Date.parse(d + 'T12:00:00') || 0 : 0;
 function recency(l) {
   let t = Math.max(+l.touched || 0, +l.srvUpd || 0, +l.itemUpd || 0, dayMs(l.created));
   for (const p of l.pins || []) { const a = dayMs(p.added); if (a > t) t = a; }
+  for (const e of l.log || []) if (e.at > t) t = e.at;
   return t;
 }
 function whenShort(t) {
@@ -1294,6 +1328,8 @@ if (S && Array.isArray(S.lists) && !lsGet('pinit-seed-4')) {
   }
 }
 lsSet('pinit-seed-4', '1');
+if (S && Array.isArray(S.lists) && !lsGet('pinit-seed-5')) { const lx = S.lists.find(l => l && l.id === 'lisbon' && l.sample); if (lx && !lx.log) lx.log = LISBON_LOG(); }
+lsSet('pinit-seed-5', '1');
 /* Someone arriving by invite link on the hosted copy starts with just the list they were invited to. */
 if (!S || !Array.isArray(S.lists)) S = window.PINIT_CONFIG && /^#join-/.test(location.hash) ? {lists:[]} : freshSeed();
 normalise(S); stampAdded(S); stampStatus(S);
@@ -1301,7 +1337,7 @@ if (seeded3) { try { localStorage.setItem(STORE_KEY, JSON.stringify({lists:S.lis
 noteTouched();
 
 const V = {libOpen:false, list:S.lists[0] ? S.lists[0].id : 'all', editLib:false, editList:false, editing:null, sel:null, detail:false, playing:false, drop:false, q:'', filter:'all', tab:'list', route:true, stFilter:'all', replay:false, rp:0, pi:null,
-  delConfirm:false, mapKey:'', mapScope:'', mainScope:'', dropIds:null, photoFor:null, infoClosed:new Set(), infoOpen:new Set()};
+  delConfirm:false, mapKey:'', mapScope:'', mainScope:'', dropIds:null, photoFor:null, infoClosed:new Set(), infoOpen:new Set(), actOpen:new Set(), actEdit:null};
 let MAP = null;
 
 const getList = id => S.lists.find(l => l.id === id);
@@ -1553,7 +1589,7 @@ function applyLists(snap) {
     sh.meta = canon;
     Object.assign(l, next); l._order = order; sortPins(l); ensureSub(d.id);
     const su = +m._upd || 0; if (su !== (l.srvUpd || 0)) { l.srvUpd = su; changed = true; }
-    SIGS.set(l.id, sigOf(l));
+    SIGS.set(l.id, sigOf(l)); resetSnap(l);
   }
   for (const l of [...S.lists]) {
     if (!l.remote || seen.has(l.id) || STORE.pending.has(l.id)) continue;
@@ -1579,7 +1615,7 @@ function applyItems(listId, snap) {
   l.pins = next; sortPins(l); sh.loaded = true;
   const iu = Math.max(0, ...snap.docs.map(d => { const x = d.data(); return x && +x._upd || 0; }));
   if (iu !== (l.itemUpd || 0)) { l.itemUpd = iu; changed = true; }
-  SIGS.set(l.id, sigOf(l));
+  SIGS.set(l.id, sigOf(l)); resetSnap(l);
   if (V.sel && prev.has(V.sel) && !ids.has(V.sel)) { V.sel = null; V.detail = false; }
   if (changed) { applyNames(); resolveNames(); softRender(); }
 }
@@ -1659,6 +1695,96 @@ const chatOn = l => !!l && STORE.kind === 'hosted' && !!STORE.chat && l.remote &
 function chatSeen() { try { const o = JSON.parse(lsGet(CHAT.seenKey) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
 function markChatSeen(listId) { const t = CHAT.latest.get(listId); if (!t) return; const o = chatSeen(); if (o[listId] === t.id) return; o[listId] = t.id; lsSet(CHAT.seenKey, JSON.stringify(o)); }
 const chatUnread = l => { if (!chatOn(l)) return false; const t = CHAT.latest.get(l.id); return !!t && t.by !== ME.id && (chatSeen()[l.id] || 0) < t.id; };
+/* ---------- list activity: a running record of changes, shown on each list ---------- */
+function snapOf(l) {
+  const pins = new Map();
+  for (const p of l.pins || []) pins.set(p.id, {name:p.name || 'an item', note:p.note || '', status:p.status || '', date:p.date || '', photos:(p.photos || []).length, mem:(p.memories || []).length});
+  return {name:l.name || '', desc:l.desc || '', info:JSON.stringify(l.info || []), when:l.when || '', where:l.where || '',
+    cover:l.coverPh ? (l.coverPh.asset || (l.coverPh.src || '').length) : '', vis:l.vis || '', order:(l.pins || []).map(p => p.id).join(), pins};
+}
+/* What changed between two looks at a list, in words. Private notes are never mentioned. */
+function diffEvents(a, b, l) {
+  const ev = [];
+  const added = [...b.pins.keys()].filter(k => !a.pins.has(k)), removed = [...a.pins.keys()].filter(k => !b.pins.has(k));
+  if (added.length > 3) ev.push(`added ${added.length} ${l.type === 'trip' || l.type === 'guide' ? 'places' : 'items'}`);
+  else for (const k of added) ev.push(`added ${b.pins.get(k).name}`);
+  if (removed.length > 3) ev.push(`removed ${removed.length} items`);
+  else for (const k of removed) ev.push(`removed ${a.pins.get(k).name}`);
+  for (const [k, y] of b.pins) {
+    const x = a.pins.get(k); if (!x) continue;
+    if (y.photos > x.photos) ev.push(`added ${y.photos - x.photos === 1 ? 'a photo' : (y.photos - x.photos) + ' photos'} to ${y.name}`);
+    if (y.mem > x.mem) ev.push(`added a note to ${y.name}`);
+    if (y.note !== x.note && y.note) ev.push(`edited the notes on ${y.name}`);
+    if (y.status !== x.status && y.status) ev.push(`marked ${y.name} as ${y.status === 'been' ? 'been' : 'want to go'}`);
+    if (y.date !== x.date && y.date) ev.push(`set a date for ${y.name}`);
+    if (y.name !== x.name) ev.push(`renamed ${x.name} to ${y.name}`);
+  }
+  if (b.name !== a.name) ev.push(`renamed the list to “${b.name}”`);
+  if (b.desc !== a.desc) ev.push('updated the description');
+  if (b.info !== a.info) ev.push(`updated the ${(INFO_CFG[l.type] || {title:'list notes'}).title.toLowerCase()}`);
+  if (b.when !== a.when || b.where !== a.where) ev.push('updated the dates and place');
+  if (b.cover !== a.cover) ev.push(b.cover ? 'changed the cover photo' : 'removed the cover photo');
+  if (b.vis !== a.vis) ev.push(b.vis === 'public' ? 'made the list public' : b.vis === 'private' ? 'made the list private' : 'shared the list');
+  if (!added.length && !removed.length && b.order !== a.order) ev.push('changed the order');
+  return ev.slice(0, 6);
+}
+function logLocal(l, text) {
+  l.log = Array.isArray(l.log) ? l.log : [];
+  const now = Date.now(); const i = l.log.findIndex(e => e.by === 'You' && e.text === text && now - e.at < 600000);
+  if (i >= 0) l.log.splice(i, 1);
+  l.log.unshift({id:'a' + rid(), at:now, by:'You', text, hidden:false});
+  if (l.log.length > 300) l.log.length = 300;
+}
+function recordActivity(l) {
+  const cur = snapOf(l), prev = SNAPS.get(l.id); SNAPS.set(l.id, cur);
+  if (!prev || l.id === 'all' || isForeign(l) && !canEdit(l)) return;
+  const ev = diffEvents(prev, cur, l); if (!ev.length) return;
+  if (l.remote && STORE.activity) {
+    const arr = ACT.cache.get(l.id) || [];
+    for (const t of ev) {
+      const now = Date.now(); const i = arr.findIndex(e => e.byId === ME.id && e.text === t && now - e.at < 600000); if (i >= 0) arr.splice(i, 1);
+      arr.unshift({id:'p' + rid(), byId:ME.id, text:t, hidden:false, at:now, pending:true});
+      STORE.activity.log(l.id, t).catch(() => {});
+    }
+    ACT.cache.set(l.id, arr);
+  } else for (const t of ev) logLocal(l, t);
+}
+function resetSnap(l) { SNAPS.set(l.id, snapOf(l)); }
+async function loadActivity(id) {
+  if (!STORE.activity || ACT.loading.has(id)) return;
+  ACT.loading.add(id);
+  try { ACT.cache.set(id, await STORE.activity.load(id)); if (V.list === id) renderMain(); } catch (e) {}
+  ACT.loading.delete(id);
+}
+function initActivity() { if (STORE.activity) STORE.activity.on(id => { if (id && ACT.cache.has(id)) setTimeout(() => loadActivity(id), 300); }); }
+/* Entries for a list, newest first, each with who did it. */
+function activityOf(l) {
+  let out = (l.log || []).map(e => ({...e, src:'local', who:e.by || 'You'}));
+  if (l.remote && STORE.activity) {
+    if (!ACT.cache.has(l.id)) loadActivity(l.id);
+    out = out.concat((ACT.cache.get(l.id) || []).map(e => ({...e, src:'remote', who:nameOf(e.byId)})));
+  }
+  return out.sort((a, b) => b.at - a.at);
+}
+const ownsList = l => !!l && l.id !== 'all' && !isForeign(l);
+function activityHTML(l) {
+  if (!l || l.id === 'all') return '';
+  const all = activityOf(l); const own = ownsList(l);
+  const list = own ? all : all.filter(e => !e.hidden);
+  if (!list.length && !own) return '';
+  const first = list[0]; const editing = V.actEdit === l.id;
+  const line = e => `<b>${esc(e.who)}</b> ${esc(e.text)}`;
+  const open = V.actOpen.has(l.id);
+  return `<details class="act-card" data-list="${l.id}" ${open ? 'open' : ''}>
+    <summary class="act-head">${icon('activity')}<span class="act-title">Latest activity</span>
+      <span class="act-latest">${first ? `${line(first)} <span class="act-ago">· ${whenShort(first.at)}</span>` : 'Nothing yet'}</span><span class="info-chev">${icon('chev')}</span></summary>
+    <div class="act-body">
+      ${list.length ? `<ol class="act-list">${list.map(e => `<li class="act-row${e.hidden ? ' is-hidden' : ''}">${avatar(e.who)}<span class="act-txt">${line(e)}<small>${whenShort(e.at)}${e.hidden ? ' · Hidden from everyone else' : ''}</small></span>${editing ? `<span class="act-btns"><button type="button" class="icon-btn xs" data-action="act-hide" data-id="${esc(String(e.id))}" data-src="${e.src}" aria-label="${e.hidden ? 'Show this to others' : 'Hide this from others'}" title="${e.hidden ? 'Show to others' : 'Hide from others'}">${icon(e.hidden ? 'eyeOff' : 'eye')}</button><button type="button" class="icon-btn xs" data-action="act-del" data-id="${esc(String(e.id))}" data-src="${e.src}" aria-label="Delete this entry" title="Delete">${icon('trash')}</button></span>` : ''}</li>`).join('')}</ol>`
+        : `<p class="info-empty">Changes to this list will show here: new places, photos, notes and edits.</p>`}
+      ${own && list.length ? `<div class="info-foot"><span>${editing ? 'Hide anything you don’t want others on the list to see, or delete it.' : 'Everyone on the list sees this, except entries you hide.'}</span><button type="button" class="pill sm${editing ? ' primary' : ''}" data-action="act-edit">${editing ? `${icon('check')} Done` : `${icon('edit')} Edit`}</button></div>` : ''}
+    </div>
+  </details>`;
+}
 function initChat() {
   STORE.chat.on((type, row, old) => {
     if (type === 'DELETE') { const id = old && +old.id; for (const arr of CHAT.msgs.values()) { const i = arr.findIndex(m => m.id === id); if (i >= 0) arr.splice(i, 1); } if (CHAT.open) renderChat(); return; }
@@ -1825,7 +1951,17 @@ async function hostedBackend() {
     send:(listId, body) => rpc('post_message', {p_list:listId, p_body:body}),
     remove:id => rpc('delete_message', {p_id:id})
   };
+  const actSubs = new Set();
+  const actRow = r => ({id:+r.id, listId:str(r.list_id, 60), byId:str(r.user_id, 120), text:str(r.body, 200), hidden:!!r.hidden, at:Date.parse(r.created_at) || 0});
+  const activity = {
+    on:fn => { actSubs.add(fn); },
+    load:async listId => { const {data, error} = await sb.from('activity').select('id,list_id,user_id,body,hidden,created_at').eq('list_id', listId).order('id', {ascending:false}).limit(150); if (error) throw error; return (data || []).map(actRow); },
+    log:(listId, body) => rpc('log_activity', {p_list:listId, p_body:body}),
+    hide:(id, h) => rpc('set_activity_hidden', {p_id:id, p_hidden:h}),
+    remove:id => rpc('delete_activity', {p_id:id})
+  };
   sb.channel('pinit')
+    .on('postgres_changes', {event:'*', schema:'public', table:'activity'}, p => { const id = (p.new && p.new.list_id) || (p.old && p.old.list_id); for (const fn of actSubs) { try { fn(id); } catch (e) {} } })
     .on('postgres_changes', {event:'*', schema:'public', table:'lists'}, () => refresh('lists'))
     .on('postgres_changes', {event:'*', schema:'public', table:'list_members'}, () => { refresh('lists'); refresh('people'); })
     .on('postgres_changes', {event:'*', schema:'public', table:'items'}, p => { const id = (p.new && p.new.list_id) || (p.old && p.old.list_id); if (id) refresh('lists/' + id + '/items'); })
@@ -1901,7 +2037,7 @@ async function hostedBackend() {
     if (error) throw error;
     return {id};
   }};
-  return {db, user, assets, chat, account, signIn, signOut, claimed, myName, linkError,
+  return {db, user, assets, chat, activity, account, signIn, signOut, claimed, myName, linkError,
     removeMembers:id => rpc('remove_members', {p_id:id}),
     assetUrl:id => CFG.supabaseUrl.replace(/\/+$/, '') + '/storage/v1/object/public/photos/' + id,
     join:async id => { const ok = await rpc('join_list', {p_id:id}); refresh('lists', 0); refresh('people'); return ok === true; },
@@ -1977,8 +2113,8 @@ async function initStore() {
       const b = await hostedBackend();
       db = b.db; user = b.user; assets = b.assets;
       Object.assign(STORE, {kind:'hosted', assetUrl:b.assetUrl, join:b.join, leave:b.leave, stats:b.stats, peek:b.peek, setName:b.setName,
-        account:b.account, signIn:b.signIn, signOut:b.signOut, removeMembers:b.removeMembers, chat:b.chat});
-      initChat();
+        account:b.account, signIn:b.signIn, signOut:b.signOut, removeMembers:b.removeMembers, chat:b.chat, activity:b.activity});
+      initChat(); initActivity();
       if (b.myName && !lsGet(NICK_KEY)) lsSet(NICK_KEY, b.myName);
       if (b.linkError) setTimeout(() => toast('That sign-in link has expired or was already used. Send yourself a new one.'), 600);
       if (b.claimed) setTimeout(() => toast(`Moved ${b.claimed} list${b.claimed === 1 ? '' : 's'} from this browser into your account`), 900);
@@ -2376,6 +2512,7 @@ function listHTML() {
   </div>
   ${l.id !== 'all' && !ed ? `<p class="ro-note">${icon('bookmark')}<span>View only. Tap the bookmark next to anything to save it to one of your own lists.</span></p>` : ''}
   ${infoCardHTML(l)}
+  ${activityHTML(l)}
   ${statusFilterHTML(l)}
   ${V.editList && ed && items.length
     ? `<div class="rows-head edit-hint">${icon('updown')} Drag the arrows to change the order. Tap the bin to remove a pin.</div>`
@@ -3781,7 +3918,7 @@ function toast(msg, undo) {
 /* ---------- actions ---------- */
 const ACTIONS = {
   'lib-toggle': () => { V.libOpen = !V.libOpen; render(); afterMapShown(); },
-  'open-list': t => { V.list = t.dataset.id; V.q = ''; V.editList = false; V.editing = null; V.stFilter = 'all'; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } $('#q').value = ''; stopPlay(); V.sel = null; V.detail = false; if (isMobile()) V.tab = 'list'; endDrop(); render(); },
+  'open-list': t => { if (V.filter === 'all' && t.dataset.id !== 'all') V.actOpen.add(t.dataset.id); V.list = t.dataset.id; V.q = ''; V.editList = false; V.editing = null; V.stFilter = 'all'; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } $('#q').value = ''; stopPlay(); V.sel = null; V.detail = false; if (isMobile()) V.tab = 'list'; endDrop(); render(); },
   'filter': t => { V.filter = t.dataset.f; renderLibrary(); },
   'select-pin': t => pickPin(t.dataset.id),
   'close-detail': () => { V.detail = false; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } renderDetail(); },
@@ -3903,6 +4040,21 @@ const ACTIONS = {
     if (V.editing === 'when') { const w = $('.when-form input'); if (w) w.focus(); return; }
     const el = $(V.editing === 'name' ? '#lnInput' : '#ldInput');
     if (el) { el.focus(); const n = el.value.length; el.setSelectionRange(n, n); if (V.editing === 'name') el.select(); }
+  },
+  'act-edit': () => { V.actEdit = V.actEdit === V.list ? null : V.list; V.actOpen.add(V.list); renderMain(); },
+  'act-hide': async t => {
+    const l = getList(V.list); if (!ownsList(l)) return;
+    if (t.dataset.src === 'local') { const e = (l.log || []).find(x => x.id === t.dataset.id); if (e) { e.hidden = !e.hidden; saveLocal(); renderMain(); } return; }
+    const arr = ACT.cache.get(l.id) || []; const e = arr.find(x => String(x.id) === t.dataset.id); if (!e || e.pending) return;
+    e.hidden = !e.hidden; renderMain();
+    try { await STORE.activity.hide(e.id, e.hidden); } catch (err) { e.hidden = !e.hidden; renderMain(); toast('Could not change that entry.'); }
+  },
+  'act-del': async t => {
+    const l = getList(V.list); if (!ownsList(l)) return;
+    if (t.dataset.src === 'local') { l.log = (l.log || []).filter(x => x.id !== t.dataset.id); saveLocal(); renderMain(); return; }
+    const arr = ACT.cache.get(l.id) || []; const i = arr.findIndex(x => String(x.id) === t.dataset.id); if (i < 0 || arr[i].pending) return;
+    const [e] = arr.splice(i, 1); renderMain();
+    try { await STORE.activity.remove(e.id); } catch (err) { arr.splice(i, 0, e); renderMain(); toast('Could not delete that entry.'); }
   },
   'when-cancel': () => { V.editing = null; renderMain(); },
   'cover-photo': () => { const l = getList(V.list); if (!l || !canEdit(l)) return; V.photoFor = 'cover:' + l.id; $('#photoInput').click(); },
@@ -4188,6 +4340,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('toggle', e => {
   const d = e.target;
+  if (d.classList && d.classList.contains('act-card')) { if (d.open) V.actOpen.add(d.dataset.list); else { V.actOpen.delete(d.dataset.list); if (V.actEdit === d.dataset.list) V.actEdit = null; } }
   if (d.classList && d.classList.contains('info-card')) { if (d.open) { V.infoClosed.delete(d.dataset.list); V.infoOpen.add(d.dataset.list); } else { V.infoClosed.add(d.dataset.list); V.infoOpen.delete(d.dataset.list); } }
 }, true);
 document.addEventListener('dragover', e => { const z = e.target.closest && e.target.closest('#impZone, #phZone'); if (z) { e.preventDefault(); z.classList.add('over'); } });
