@@ -863,6 +863,8 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .own-group{background:color-mix(in srgb,#1E3A5F 14%,transparent);color:#1E3A5F}
 .own-follow{background:color-mix(in srgb,#E8604C 16%,transparent);color:#B8402E}
 .own-rest{overflow:hidden;text-overflow:ellipsis}
+.lib-toggle .ic{width:18px;height:18px}
+.lib-toggle{font-weight:600}
 </style>
 
 <div class="app" id="app">
@@ -962,7 +964,7 @@ const ICONS = {
   updown:'M8 9l4-4 4 4M8 15l4 4 4-4',
   check:'M5 12l5 5L20 7',
   chev:'M6 9l6 6 6-6',
-  panel:'M4 5h16v14H4zM9 5v14', cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+  panel:'M4 5h16v14H4zM9 5v14', cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', panelHide:'M4 5h16v14H4zM9 5v14M16.5 9l-3 3 3 3', panelShow:'M4 5h16v14H4zM9 5v14M13.5 9l3 3-3 3',
   film:'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4',
   tv:'M3 6h18v12H3zM8 21h8M12 18v3',
   book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h11',
@@ -2041,7 +2043,7 @@ function render() {
   /* Wide screens: "Your lists" folds away to give the list, map and pin more room, and comes back with one click. */
   document.body.classList.toggle('lib-closed', !V.libOpen);
   const lt = $('#libToggle');
-  if (lt) { lt.innerHTML = `${icon('panel')}<span>${V.libOpen ? 'Hide lists' : 'Your lists'}</span>`; lt.setAttribute('aria-expanded', String(V.libOpen)); lt.classList.toggle('on', V.libOpen); }
+  if (lt) { lt.innerHTML = `${icon(V.libOpen ? 'panelHide' : 'panelShow')}<span>${V.libOpen ? 'Hide lists' : 'Show lists'}</span>`; lt.title = V.libOpen ? 'Hide your lists' : 'Show your lists'; lt.setAttribute('aria-expanded', String(V.libOpen)); lt.classList.toggle('on', V.libOpen); }
   updateMini();
   renderLibrary(); renderMain(); renderDetail(); renderMapTools(); renderNav(); syncMap(); renderReplay();
 }
