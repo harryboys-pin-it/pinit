@@ -869,6 +869,9 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .lib-when{flex:none;margin-left:auto;padding-left:6px;font-size:11.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .lib-order{display:flex;align-items:center;gap:5px;margin:2px 10px 4px;font-size:11.5px;color:var(--muted)}
 .lib-order .ic{width:12px;height:12px}
+.lib-when.fresh{color:#C8452F;display:inline-flex;align-items:center;gap:4px}
+.lib-when.fresh::before{content:"";width:6px;height:6px;border-radius:50%;background:#E8604C}
+.lib-order{font-weight:600}
 </style>
 
 <div class="app" id="app">
@@ -1252,10 +1255,11 @@ function recency(l) {
 function whenShort(t) {
   if (!t) return '';
   const d = Date.now() - t, m = 60000, h = 60 * m, day = 24 * h;
-  if (d < m) return 'now';
-  if (d < h) return Math.floor(d / m) + 'm';
-  if (d < day) return Math.floor(d / h) + 'h';
-  if (d < 7 * day) return Math.floor(d / day) + 'd';
+  if (d < m) return 'Just now';
+  if (d < h) return Math.floor(d / m) + 'm ago';
+  if (d < day) return Math.floor(d / h) + 'h ago';
+  if (d < 2 * day) return 'Yesterday';
+  if (d < 7 * day) return Math.floor(d / day) + 'd ago';
   const x = new Date(t);
   return x.getFullYear() === new Date().getFullYear() ? x.toLocaleDateString('en-GB', {day:'numeric', month:'short'}) : x.toLocaleDateString('en-GB', {month:'short', year:'numeric'});
 }
@@ -2102,14 +2106,14 @@ function renderLibrary() {
   const total = S.lists.reduce((n, l) => n + l.pins.length, 0);
   const inner = l => `<span class="cover sm">${cover(l)}</span>
     <span class="lib-txt"><span class="lib-name">${esc(l.name)}${chatUnread(l) ? '<i class="unread" title="New chat messages"></i>' : ''}</span>
-    <span class="lib-sub">${l.id === 'all' ? `${icon('list')} ${total} item${total === 1 ? '' : 's'}` : ownLine(l)}${l.id !== 'all' && recency(l) ? `<span class="lib-when" title="Last changed ${new Date(recency(l)).toLocaleString('en-GB', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'})}">${whenShort(recency(l))}</span>` : ''}</span></span>`;
+    <span class="lib-sub">${l.id === 'all' ? `${icon('list')} ${total} item${total === 1 ? '' : 's'}` : ownLine(l)}${l.id !== 'all' && recency(l) ? `<span class="lib-when${Date.now() - recency(l) < 86400000 ? ' fresh' : ''}" title="Last changed ${new Date(recency(l)).toLocaleString('en-GB', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'})}">${whenShort(recency(l))}</span>` : ''}</span></span>`;
   const row = l => (V.editLib && l.id !== 'all')
     ? `<div class="lib-row editing ${V.list === l.id && !V.q ? 'on' : ''}">${inner(l)}<button type="button" class="icon-btn del" data-action="delete-list" data-id="${l.id}" aria-label="Delete ${esc(l.name)}" title="Delete list">${icon('trash')}</button></div>`
     : `<button type="button" class="lib-row ${V.list === l.id && !V.q ? 'on' : ''}" data-action="open-list" data-id="${l.id}">${inner(l)}</button>`;
   $('#library').innerHTML = `
     <div class="lib-head"><h2>${icon('library')} Your lists</h2><span class="lib-head-btns">${S.lists.length ? `<button type="button" class="txt-btn ${V.editLib ? 'on' : ''}" data-action="lib-edit" aria-pressed="${V.editLib}">${V.editLib ? 'Done' : 'Edit'}</button>` : ''}<button type="button" class="icon-btn" data-action="import" aria-label="Import from Google Maps" title="Import from Google Maps">${icon('import')}</button><button type="button" class="icon-btn" data-action="new-list" aria-label="New list" title="New list">${icon('plus')}</button></span></div>
-    <div class="chips">${[['all','Recent'],['trip','Trips'],['guide','Guides'],['wishlist','Wishlists']].map(([k, t]) => `<button type="button" class="chip ${f === k ? 'on' : ''}" data-action="filter" data-f="${k}">${t}</button>`).join('')}</div>
-    <p class="lib-order">${icon('clock')} Latest changes first</p>
+    <div class="chips">${[['all','Activity'],['trip','Trips'],['guide','Guides'],['wishlist','Wishlists']].map(([k, t]) => `<button type="button" class="chip ${f === k ? 'on' : ''}" data-action="filter" data-f="${k}">${t}</button>`).join('')}</div>
+    <p class="lib-order">${icon('clock')} Latest changes to your lists</p>
     <div class="lib-list">${f === 'all' ? row(ALL) : ''}${lists.map(row).join('') || '<p class="muted" style="padding:8px 10px;margin:0">No lists of this type yet.</p>'}</div>
     <div class="lib-foot"><button type="button" class="pill sm" data-action="photo-import">${icon('photos')} <span class="lf-l">Import trip photos</span></button><button type="button" class="pill sm" data-action="import">${icon('import')} <span class="lf-l">Import from Google Maps</span></button><span>${accountOn() ? 'Your lists are saved to your account.' : STORE.kind === 'hosted' && STORE.on ? 'Private lists stay on this device. <button type="button" class="link-btn" data-action="account">Sign in</button> to keep them everywhere.' : STORE.on ? 'Shared lists update for everyone with access. Private lists stay on this device.' : 'Your lists are saved in this browser only.'}</span></div>`;
 }
