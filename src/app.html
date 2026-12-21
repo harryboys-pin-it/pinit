@@ -857,6 +857,12 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   body.mini[data-tab="list"] .cover-wrap{display:none}
   .trip-when{font-size:12.5px}
 }
+.own{display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 7px 0 6px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.01em;flex:none}
+.own .ic{width:11px!important;height:11px!important}
+.own-mine{background:color-mix(in srgb,var(--fg) 8%,transparent);color:color-mix(in srgb,var(--fg) 75%,transparent)}
+.own-group{background:color-mix(in srgb,#1E3A5F 14%,transparent);color:#1E3A5F}
+.own-follow{background:color-mix(in srgb,#E8604C 16%,transparent);color:#B8402E}
+.own-rest{overflow:hidden;text-overflow:ellipsis}
 </style>
 
 <div class="app" id="app">
@@ -2039,13 +2045,26 @@ function render() {
   updateMini();
   renderLibrary(); renderMain(); renderDetail(); renderMapTools(); renderNav(); syncMap(); renderReplay();
 }
+/* Whose list is it: yours, a group's, or someone you follow. Shown in Your lists so it reads at a glance. */
+function ownKind(l) {
+  if (isForeign(l)) return (l.by || l.vis === 'public' || l.role === 'viewer') ? 'follow' : 'group';
+  return l.vis === 'shared' && (l.collab || []).length ? 'group' : 'mine';
+}
+function ownLine(l) {
+  const k = ownKind(l);
+  const others = isForeign(l) ? [ownerName(l), ...(l.collab || []).filter(n => n !== ownerName(l))] : (l.collab || []);
+  const who = others.length > 2 ? `${others.slice(0, 2).join(', ')} +${others.length - 2}` : others.join(', ');
+  const tag = {mine:['mine', 'lock', 'Yours'], group:['group', 'users', 'Group'], follow:['follow', 'globe', 'Following']}[k];
+  const rest = k === 'follow' ? `by ${esc(ownerName(l))}` : k === 'group' ? `with ${esc(who)}` : l.vis === 'public' ? `${TYPE[l.type]} · public` : TYPE[l.type];
+  return `<span class="own own-${tag[0]}">${icon(k === 'mine' && l.vis === 'public' ? 'globe' : tag[1])}${tag[2]}</span><span class="own-rest">${rest}</span>`;
+}
 function renderLibrary() {
   const f = V.filter;
   const lists = S.lists.filter(l => f === 'all' || l.type === f);
   const total = S.lists.reduce((n, l) => n + l.pins.length, 0);
   const inner = l => `<span class="cover sm">${cover(l)}</span>
     <span class="lib-txt"><span class="lib-name">${esc(l.name)}${chatUnread(l) ? '<i class="unread" title="New chat messages"></i>' : ''}</span>
-    <span class="lib-sub">${l.sample ? '<span class="tag-ex">Example</span>' : ''}${l.id === 'all' ? icon('list') : visIcon(l)} ${TYPE[l.type]} · ${isForeign(l) ? `by ${esc(ownerName(l))}` : `${l.id === 'all' ? total : l.pins.length} item${(l.id === 'all' ? total : l.pins.length) === 1 ? '' : 's'}`}</span></span>`;
+    <span class="lib-sub">${l.id === 'all' ? `${icon('list')} ${total} item${total === 1 ? '' : 's'}` : ownLine(l)}</span></span>`;
   const row = l => (V.editLib && l.id !== 'all')
     ? `<div class="lib-row editing ${V.list === l.id && !V.q ? 'on' : ''}">${inner(l)}<button type="button" class="icon-btn del" data-action="delete-list" data-id="${l.id}" aria-label="Delete ${esc(l.name)}" title="Delete list">${icon('trash')}</button></div>`
     : `<button type="button" class="lib-row ${V.list === l.id && !V.q ? 'on' : ''}" data-action="open-list" data-id="${l.id}">${inner(l)}</button>`;
