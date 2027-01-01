@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0C0F14">
+<meta name="theme-color" content="#1D3FD6">
 <style>[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <script src="config.js"></script>
 </head>
@@ -19,31 +19,33 @@
    for things that matter (buttons, pins, the map), so the rest stays clean and quiet. */
 :root{
   color-scheme:light;
-  --bg:#F5F7FA;
+  --bg:#DFE8FF;
   --panel:#FFFFFF;
-  --panel-2:#F1F4F8;
-  --hover:#EAEFF5;
-  --sel:#E7EEF8;
-  --line:#E1E6EE;
-  --fg:#0F1C2E;
-  --muted:#556274;
-  --faint:#5C687A;
-  --accent:#1E3A5F;
+  --panel-2:#EDF2FF;
+  --hover:#DFE8FF;
+  --sel:#D6E2FF;
+  --line:#C6D4F7;
+  --fg:#0B1640;
+  --muted:#45538A;
+  --faint:#45538A;
+  --accent:#1D3FD6;
   --accent-ink:#FFFFFF;
-  --pin:#E8604C;
+  --pin:#F2541B;
   --pin-ink:#FFFFFF;
-  --cover:#E9EEF5;
+  --cover:#1D3FD6;
   --danger:#B03E28;
-  --good:#1E3A5F;
-  --shadow:15,28,46;
-  --map-bg:#EDF0F4;
-  --map-minor:#F7F9FB;
+  --good:#0B7A4B;
+  --shadow:11,22,64;
+  --map-bg:#D5E2FF;
+  --map-minor:#E9F0FF;
   --map-major:#FFFFFF;
-  --map-park:#DCEADF;
+  --map-park:#B5E3BE;
   --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
   --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --r:10px;
+  --top:#1D3FD6;
+  --top-ink:#FFFFFF;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -879,8 +881,8 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .lib-when{flex:none;margin-left:auto;padding-left:6px;font-size:11.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .lib-order{display:flex;align-items:center;gap:5px;margin:2px 10px 4px;font-size:11.5px;color:var(--muted)}
 .lib-order .ic{width:12px;height:12px}
-.lib-when.fresh{color:#C8452F;display:inline-flex;align-items:center;gap:4px}
-.lib-when.fresh::before{content:"";width:6px;height:6px;border-radius:50%;background:#E8604C}
+.lib-when.fresh{color:#B93A0B;display:inline-flex;align-items:center;gap:4px}
+.lib-when.fresh::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pin)}
 .lib-order{font-weight:600}
 .act-card{margin:2px 20px 14px;border:1px solid #D3DEEB;border-radius:12px;background:#EEF3F9}
 .act-card .act-row{border-top-color:#D3DEEB}
@@ -914,6 +916,21 @@ div.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .d-empty{height:100%;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--muted);font-size:13.5px}
 .d-empty .ic{width:28px;height:28px;opacity:.5}
 .d-empty p{margin:0;max-width:24ch}
+/* Cobalt: solid header, coloured icons and covers */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--top);z-index:10}
+.topbar{margin:-10px calc(-1*max(16px,env(safe-area-inset-right,0px))) 4px calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px));background:var(--top);color:var(--top-ink)}
+.topbar .mark{background:var(--top-ink);color:var(--top)}
+.topbar .lib-toggle,.topbar .acct-btn,.topbar .sync-chip{background:color-mix(in srgb,var(--top-ink) 14%,transparent);border-color:transparent;color:var(--top-ink)}
+.topbar .icon-btn{color:var(--top-ink)}.topbar .icon-btn:hover{background:color-mix(in srgb,var(--top-ink) 16%,transparent)}
+.topbar .sync-chip *{color:inherit}.topbar .sync-chip i,.topbar .sync-chip .dot,.topbar .sync-chip::before{background:var(--top-ink)!important}
+.ptile,.pl-tile{background:var(--c)!important;color:#fff!important}
+.chip.on{background:var(--accent);color:var(--accent-ink)}
+.cover{box-shadow:none}
+.own-mine{background:var(--panel-2);color:var(--muted)}
+.own-group{background:var(--accent);color:var(--accent-ink)}
+.own-follow{background:#D3F1EC;color:#0A5F54}
+.act-card{background:var(--panel-2);border-color:var(--line)}.act-card .act-row{border-top-color:var(--line)}
+@media (max-width:860px){.act-card{margin:0 10px 10px}}
 </style>
 
 <div class="app" id="app">
@@ -1033,30 +1050,30 @@ function icon(n, cls = '') {
 }
 
 const CATS = {
-  food:{label:'Food',icon:'food',color:'#556274'},
-  drink:{label:'Drinks',icon:'drink',color:'#556274'},
-  coffee:{label:'Coffee',icon:'coffee',color:'#556274'},
-  sight:{label:'Sights',icon:'sight',color:'#556274'},
-  shop:{label:'Shops',icon:'shop',color:'#556274'},
-  nature:{label:'Outdoors',icon:'nature',color:'#556274'},
-  stay:{label:'Stay',icon:'stay',color:'#556274'},
-  activity:{label:'Activity',icon:'activity',color:'#556274'}
+  food:{label:'Food',icon:'food',color:'#E4481A'},
+  drink:{label:'Drinks',icon:'drink',color:'#A12BB5'},
+  coffee:{label:'Coffee',icon:'coffee',color:'#9A5B13'},
+  sight:{label:'Sights',icon:'sight',color:'#1D3FD6'},
+  shop:{label:'Shops',icon:'shop',color:'#D42A6B'},
+  nature:{label:'Outdoors',icon:'nature',color:'#1B8A4B'},
+  stay:{label:'Stay',icon:'stay',color:'#0B7FAB'},
+  activity:{label:'Activity',icon:'activity',color:'#6A3FE0'}
 };
 const cat = k => CATS[k] || CATS.sight;
 const TYPE = {trip:'Trip', guide:'Guide', wishlist:'Wishlist', all:'Collection'};
 const PALETTES = [['#CFEBDD','#8CCAAE'],['#F8DCCB','#EFA785'],['#DCEAF2','#94BEDA'],['#F6E7BE','#E2BC63'],['#E6E2F5','#AFA5DE'],['#E2EED6','#A9CB93'],['#F5DDE6','#DFA0B8']];
-/* Every cover uses the same quiet tint; lists are told apart by their shape and name, not colour. */
-const COVER = '#E9EEF5';
-const listColors = () => [COVER, COVER];
-const AV_COLORS = ['#D6DEE9','#E4D9D3','#D5E2DA','#E2D7DF','#E3DDCB','#D9D9E8'];
+/* Covers are coloured by type of list. */
+const COVERS = {trip:'#F2541B', guide:'#1D3FD6', wishlist:'#0E8F7E', all:'#0B1640'};
+const listColors = l => { const c = COVERS[l && l.type] || COVERS.guide; return [c, c]; };
+const AV_COLORS = ['#FFD166','#8FE3BF','#FFB0C6','#B4C4FF','#FFBE98','#D3B5FF'];
 const ALL = {id:'all', name:'Everything', type:'all', colors:['#E9EEF5','#E9EEF5'], desc:'Everything you have saved, across all your lists.', collab:[], pins:[]};
 
 /* ---------- item kinds: places plus anything else ---------- */
 const KINDS = {
   place:{label:'Place', plural:'places', icon:'pin', color:'#556274'},
-  film:{label:'Film', plural:'films', icon:'film', color:'#556274'},
-  tv:{label:'TV', plural:'shows', icon:'tv', color:'#556274'},
-  book:{label:'Book', plural:'books', icon:'book', color:'#556274'},
+  film:{label:'Film', plural:'films', icon:'film', color:'#1D3FD6'},
+  tv:{label:'TV', plural:'shows', icon:'tv', color:'#A12BB5'},
+  book:{label:'Book', plural:'books', icon:'book', color:'#E4481A'},
   other:{label:'Other', plural:'other', icon:'bookmark', color:'#556274'}
 };
 const kindOf = p => (p && KINDS[p.kind]) ? p.kind : 'place';
@@ -2212,9 +2229,9 @@ function cover(l) {
   const gid = 'g' + uid();
   const [a, b] = listColors(l);
   let grid = '';
-  for (let i = 1; i < 5; i++) grid += `<path d="M${i * 20} 0V100M0 ${i * 20}H100" stroke="rgba(15,28,46,.06)" stroke-width="1"/>`;
+  for (let i = 1; i < 5; i++) grid += `<path d="M${i * 20} 0V100M0 ${i * 20}H100" stroke="rgba(255,255,255,.16)" stroke-width="1"/>`;
   const head = `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${gid})"/>${grid}`;
-  if (l.id === 'all') return head + `<g transform="translate(26 26) scale(2)" fill="none" stroke="#1E3A5F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS.list}"/></g></svg>`;
+  if (l.id === 'all') return head + `<g transform="translate(26 26) scale(2)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS.list}"/></g></svg>`;
   const pts = l.pins.filter(p => isPlace(p) && hasLoc(p)).map(p => proj(p.lat, p.lng));
   let shape = '';
   if (!pts.length) {
@@ -2222,8 +2239,8 @@ function cover(l) {
     const media = l.pins.filter(p => !isPlace(p)).slice(0, 6);
     if (media.length) {
       const w = 78 / media.length;
-      shape = media.map((p, i) => { const h = 34 + (itemHue(p) % 30); return `<rect x="${(11 + i * w).toFixed(1)}" y="${(84 - h).toFixed(1)}" width="${(w - 3).toFixed(1)}" height="${h}" rx="2" fill="hsl(214 ${18 + itemHue(p) % 14}% ${56 + itemHue(p) % 16}%)"/>`; }).join('')
-        + '<rect x="8" y="84" width="84" height="3" rx="1.5" fill="rgba(15,28,46,.55)"/>';
+      shape = media.map((p, i) => { const h = 34 + (itemHue(p) % 30); return `<rect x="${(11 + i * w).toFixed(1)}" y="${(84 - h).toFixed(1)}" width="${(w - 3).toFixed(1)}" height="${h}" rx="2" fill="rgba(255,255,255,${(.55 + (itemHue(p) % 45) / 100).toFixed(2)})"/>`; }).join('')
+        + '<rect x="8" y="84" width="84" height="3" rx="1.5" fill="rgba(255,255,255,.9)"/>';
       return head + shape + '</svg>';
     }
   }
@@ -2232,8 +2249,8 @@ function cover(l) {
     const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
     const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) || 1;
     const P2 = pts.map(([x, y]) => [50 + (x - mx) / span * 62, 50 + (y - my) / span * 62]);
-    if (l.type === 'trip' && P2.length > 1) shape += `<polyline points="${P2.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="rgba(15,28,46,.55)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    shape += P2.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === 0 && l.type === 'trip' ? 4.4 : 3.2}" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4"/>`).join('');
+    if (l.type === 'trip' && P2.length > 1) shape += `<polyline points="${P2.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    shape += P2.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === 0 && l.type === 'trip' ? 4.4 : 3.2}" fill="#FFFFFF" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>`).join('');
   }
   return head + shape + '</svg>';
 }
@@ -3237,13 +3254,13 @@ function createSketchMap(el, h) {
 
 /* ---------- Google Maps (used when an API key is set) ---------- */
 const GSTYLE = [
-  {elementType:'geometry', stylers:[{color:'#EDF0F4'}]},
-  {elementType:'labels.text.fill', stylers:[{color:'#556274'}]},
-  {elementType:'labels.text.stroke', stylers:[{color:'#F7F9FB'}]},
-  {featureType:'road', elementType:'geometry', stylers:[{color:'#FFFDF8'}]},
-  {featureType:'road.highway', elementType:'geometry', stylers:[{color:'#E4E9F0'}]},
-  {featureType:'water', elementType:'geometry', stylers:[{color:'#CFDDEC'}]},
-  {featureType:'poi.park', elementType:'geometry', stylers:[{color:'#DCEADF'}]},
+  {elementType:'geometry', stylers:[{color:'#E9EFFC'}]},
+  {elementType:'labels.text.fill', stylers:[{color:'#45538A'}]},
+  {elementType:'labels.text.stroke', stylers:[{color:'#FFFFFF'}]},
+  {featureType:'road', elementType:'geometry', stylers:[{color:'#FFFFFF'}]},
+  {featureType:'road.highway', elementType:'geometry', stylers:[{color:'#C9D6FA'}]},
+  {featureType:'water', elementType:'geometry', stylers:[{color:'#A9C4FF'}]},
+  {featureType:'poi.park', elementType:'geometry', stylers:[{color:'#B5E3BE'}]},
   {featureType:'poi', elementType:'labels.icon', stylers:[{saturation:-70},{lightness:-15}]},
   {featureType:'transit', stylers:[{visibility:'simplified'}]}
 ];
@@ -3273,7 +3290,7 @@ function createGoogleMap(el, h) {
     zoomControlOptions:{position:g.ControlPosition.RIGHT_BOTTOM}, clickableIcons:true, gestureHandling:'greedy', backgroundColor:'#EDF0F4'});
   let pins = [], sel = null, temp = null, tempEl = null, drop = false;
   const els = new Map();
-  const line = new g.Polyline({map, strokeColor:'#1E3A5F', strokeOpacity:.75, strokeWeight:3});
+  const line = new g.Polyline({map, strokeColor:'#1D3FD6', strokeOpacity:.75, strokeWeight:3});
   class Layer extends g.OverlayView {
     onAdd() { this.div = document.createElement('div'); this.div.className = 'pin-layer g'; this.getPanes().overlayMouseTarget.appendChild(this.div); attach(); }
     draw() {
