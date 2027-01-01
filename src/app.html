@@ -921,12 +921,118 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .own-follow{background:#D3F1EC;color:#0A5F54}
 .act-card{background:var(--panel-2);border-color:var(--line)}.act-card .act-row{border-top-color:var(--line)}
 @media (max-width:860px){.act-card{margin:0 10px 10px}}
+
+/* ---------- home-first layout ---------- */
+.brand{border:0;background:none;color:inherit;padding:0;cursor:pointer}
+.home-btn{display:grid;place-items:center;width:42px;height:42px;flex:none;margin-left:auto;border:0;border-radius:50%;background:color-mix(in srgb,var(--top-ink) 14%,transparent);color:var(--top-ink);cursor:pointer}
+.home-btn.on{background:var(--top-ink);color:var(--top)}
+.topbar .search{margin-inline:0 auto;flex:0 1 460px}
+.tile,.card,.nw,.ct,.cr{border:0;background:none;text-align:left;cursor:pointer;min-width:0}
+.home{padding:22px 24px 32px;container-type:inline-size}
+.hm-top h1{margin:0 0 12px;font:700 28px/1.15 var(--f-body);letter-spacing:-.02em}
+.hm-top .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0}
+.hs{margin-top:30px}.hs.first{margin-top:18px}
+.hs h2{margin:0 0 12px;font:700 20px/1.2 var(--f-body);letter-spacing:-.01em}
+.hs-note{margin:-8px 0 12px;color:var(--muted);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@container (min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.news{grid-template-columns:1fr 1fr!important}.cats{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.tile{display:flex;align-items:center;gap:10px;height:56px;border-radius:8px;overflow:hidden;background:var(--panel-2);padding-right:10px;position:relative}
+.tile:hover{background:var(--sel)}
+.tile .cover{width:56px;height:56px;border-radius:0}
+.tile b{font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -24px;padding:2px 24px 6px;scrollbar-width:none;scroll-padding-left:24px}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 158px;scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;padding:0}
+.card .cover{width:158px;height:158px;border-radius:10px;margin-bottom:6px;transition:transform .15s}
+.card:hover .cover{transform:translateY(-3px)}
+.card b{font-size:14px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card small{color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.news{display:grid;gap:6px 18px}
+.nw{display:flex;align-items:center;gap:12px;padding:7px;margin-inline:-7px;border-radius:10px}.nw:hover{background:var(--hover)}
+.nw .cover{width:48px;height:48px;flex:none}
+.nw-t{min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13.5px;line-height:1.35}.nw-t small{color:var(--muted);font-size:12.5px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ct{position:relative;height:96px;border-radius:12px;background:var(--c);color:#fff;padding:12px 14px;overflow:hidden;display:block}
+.ct b{font-size:16px;line-height:1.2;display:block;max-width:80%}
+.ct .ic{position:absolute;right:-8px;bottom:-10px;width:66px;height:66px;opacity:.38;transform:rotate(-12deg)}
+.ct:hover{filter:brightness(1.08)}
+.cat-top{display:flex;align-items:center;gap:8px;margin:-22px -24px 0;padding:26px 24px 22px;background:var(--c);color:#fff}
+.cat-top h1{margin:0;font:700 30px/1.1 var(--f-body);letter-spacing:-.02em}.cat-top .icon-btn{color:#fff;margin-left:-8px}
+.home .rows{padding:0;margin-inline:-10px}
+.hm-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px;border-radius:12px;background:var(--panel-2)}.hm-empty span{color:var(--muted)}.hm-empty .pill{margin-top:6px}
+.crs{display:flex;flex-direction:column;gap:2px;margin:0 -8px 10px}
+.cr{display:flex;align-items:center;gap:14px;padding:10px 8px;border-radius:10px}.cr:hover{background:var(--hover)}
+.cr>span:first-child{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);flex:none}
+.cr b{display:block;font-size:15px}.cr small{color:var(--muted);font-size:13px}
+button.lib-order{border:0;background:none;cursor:pointer;padding:4px 0;text-align:left}button.lib-order:hover{color:var(--fg)}
+.lp-back{display:none}
+.top-grad{background:linear-gradient(180deg,color-mix(in srgb,var(--a) 30%,var(--panel)),var(--panel) 88%);border-bottom:0}
+.list-hero{align-items:flex-end}
+.pill.act.sec b{font-weight:600;color:var(--muted)}.pill.act.sec.on{background:var(--sel);border-color:var(--accent);color:var(--accent)}.actions .pill.on{border-color:var(--accent);color:var(--accent)}
+.info-card.fixed>summary,.act-card.fixed>summary{pointer-events:none}.fixed .info-chev,.act-card.fixed .act-latest{display:none}
+.mini-expand{display:none!important}
+.map-tools .pill:not(.primary):not(.on){background:var(--panel)}
+@media (min-width:861px){
+  .app,body.lib-closed .app{grid-template-columns:290px minmax(0,1fr)}
+  body.lib-closed .app{grid-template-columns:minmax(0,1fr)}
+  body.has-d .app{grid-template-columns:290px minmax(0,1fr) 380px}
+  body.has-d.lib-closed .app{grid-template-columns:minmax(0,1fr) 380px}
+  .main,.mapwrap{grid-column:2;grid-row:2}
+  body.lib-closed .main,body.lib-closed .mapwrap{grid-column:1}
+  .mapwrap{display:none}
+  body[data-tab="map"] .mapwrap{display:block}body[data-tab="map"] .main{display:none}
+  #detail,body.lib-closed #detail{grid-column:-2/-1;grid-row:2;justify-self:stretch;width:auto;max-width:none;margin:0;background:var(--panel);backdrop-filter:none;border:0;border-radius:var(--r);padding:18px}
+  .cover.lg{width:184px;height:184px;border-radius:10px}
+  .list-hero{gap:24px;flex-wrap:nowrap}
+  .list-hero h1{font-size:clamp(30px,3.4vw,46px);line-height:1.05}
+  .top-grad{padding:28px 24px 10px}
+  .main{--cols:28px 40px minmax(0,1fr) 30px 76px}
+  .rows{padding-inline:14px}
+}
+@media (min-width:861px) and (max-width:1180px){body.has-d .app{grid-template-columns:minmax(0,1fr) 340px}body.has-d .library{display:none}body.has-d .main,body.has-d .mapwrap{grid-column:1}.cover.lg{width:132px;height:132px}}
+@media (max-width:860px){
+  .app{padding-inline:0;gap:0;padding-bottom:0}
+  .topbar{margin-inline:0;margin-bottom:0;padding-inline:16px}
+  .library,.main,.mapwrap{border-radius:0}
+  body[data-tab="home"] .main,body[data-tab="search"] .main{display:block}
+  body[data-tab="list"] .topbar,body[data-tab="map"] .topbar,body[data-tab="library"] .topbar{display:none}
+  body[data-tab="list"] .app,body[data-tab="map"] .app,body[data-tab="library"] .app{padding-top:0}
+  .topbar .search,.home-btn{display:none}
+  body[data-tab="search"] .topbar .search{display:flex;flex:1}body[data-tab="search"] .brand,body[data-tab="search"] .top-right{display:none}
+  .brand span:last-child{display:inline}.top-right{margin-left:auto}
+  .mnav{background:var(--panel);border-top:1px solid var(--line);padding-bottom:0}.mnav button.on{color:var(--accent)}
+  .home{padding:18px 16px 28px}.hm-top h1{font-size:24px}
+  .hm-top .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.hm-top .chip{flex:none}
+  .cards{margin:0 -16px;padding-inline:16px;gap:12px;scroll-padding-left:16px}.card{flex-basis:142px}.card .cover{width:142px;height:142px}
+  .hs{margin-top:26px}.hs h2{font-size:19px}
+  .cat-top{margin:-18px -16px 0;padding:22px 16px}
+  .library{padding-top:14px}
+  .lp-back{display:grid;margin:0 0 2px -8px;color:var(--fg)}
+  .top-grad{padding:8px 16px 8px}
+  .list-hero{flex-direction:column;align-items:stretch;gap:12px}
+  .cover-wrap{align-self:center}.cover.lg{width:172px;height:172px;border-radius:10px}
+  .hero-txt{flex:none}.list-hero h1{font-size:24px}
+  .meta .avs+span{display:inline}
+  .actions{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:12px 16px 4px;scrollbar-width:none}.actions::-webkit-scrollbar{display:none}
+  .actions .pill{flex:none;height:38px}.actions .act{width:38px;height:38px}
+  .actions .act.sec{width:auto;padding:0 13px;height:38px}.actions .act.sec span{display:inline}
+  .actions .act-add{display:inline-flex}
+  .st-filter{padding:6px 16px}.rows{padding:0 6px 20px}.day-h{padding-inline:10px}
+  .main{--cols:36px minmax(0,1fr) 24px 58px}
+  .main .row .num{display:none}.main .can-save{grid-template-columns:36px minmax(0,1fr) 24px 40px}
+  .map-tools{top:calc(10px + env(safe-area-inset-top,0px))}
+  body[data-tab="map"]::before,body[data-tab="list"]::before,body[data-tab="library"]::before{display:none}
+}
+.tile{padding:0 10px 0 0}.nw{padding:7px}.tile .cover{flex:none}
+.ct{display:flex;align-items:flex-start;justify-content:flex-start}
+.search-head{background:none;padding-bottom:0}.search-head+.home{padding-block:0 10px}.search-head+.home .hs{margin-top:20px}
+@media (max-width:860px){.list-hero{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}.hero-txt{width:100%;min-width:0}.search-head{padding:16px 16px 0}.g-find{padding-inline:16px}}
 </style>
 
 <div class="app" id="app">
   <header class="topbar">
-    <div class="brand"><span class="mark"></span><span>PinIt</span></div><button type="button" class="lib-toggle" id="libToggle" data-action="lib-toggle"></button>
-    <label class="search" for="q"><span id="searchIc"></span><input id="q" type="search" placeholder="Search your lists" autocomplete="off" aria-label="Search your lists"></label>
+    <button type="button" class="brand" data-action="tab" data-t="home" aria-label="PinIt home"><span class="mark"></span><span>PinIt</span></button><button type="button" class="lib-toggle" id="libToggle" data-action="lib-toggle"></button>
+    <button type="button" class="home-btn" id="homeBtn" data-action="tab" data-t="home" aria-label="Home" title="Home"></button><label class="search" for="q"><span id="searchIc"></span><input id="q" type="search" placeholder="Search lists, places, films and books" autocomplete="off" aria-label="Search your lists"></label>
     <div class="top-right"><button class="acct-btn" type="button" data-action="account" id="acctBtn" hidden></button><button class="sync-chip" type="button" data-action="settings" id="syncChip"></button><button class="icon-btn" type="button" data-action="settings" title="Settings" aria-label="Settings" id="keyBtn"></button></div>
   </header>
   <aside class="library panel" id="library" aria-label="Your lists"></aside>
@@ -1020,7 +1126,7 @@ const ICONS = {
   updown:'M8 9l4-4 4 4M8 15l4 4 4-4',
   check:'M5 12l5 5L20 7',
   chev:'M6 9l6 6 6-6',
-  panel:'M4 5h16v14H4zM9 5v14', cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', eyeOff:'M3 3l18 18M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2', activity:'M3 12h4l3-8 4 16 3-8h4', panelHide:'M4 5h16v14H4zM9 5v14M16.5 9l-3 3 3 3', panelShow:'M4 5h16v14H4zM9 5v14M13.5 9l3 3-3 3',
+  panel:'M4 5h16v14H4zM9 5v14', cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', eyeOff:'M3 3l18 18M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2', activity:'M3 12h4l3-8 4 16 3-8h4', house:'M4 11l8-7 8 7v9h-5v-6H9v6H4z', back:'M15 5l-7 7 7 7', heart:'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z', panelHide:'M4 5h16v14H4zM9 5v14M16.5 9l-3 3 3 3', panelShow:'M4 5h16v14H4zM9 5v14M13.5 9l3 3-3 3',
   film:'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4',
   tv:'M3 6h18v12H3zM8 21h8M12 18v3',
   book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h11',
@@ -1054,7 +1160,7 @@ const TYPE = {trip:'Trip', guide:'Guide', wishlist:'Wishlist', all:'Collection'}
 const PALETTES = [['#CFEBDD','#8CCAAE'],['#F8DCCB','#EFA785'],['#DCEAF2','#94BEDA'],['#F6E7BE','#E2BC63'],['#E6E2F5','#AFA5DE'],['#E2EED6','#A9CB93'],['#F5DDE6','#DFA0B8']];
 /* Covers are coloured by type of list. */
 const COVERS = {trip:'#F2541B', guide:'#1D3FD6', wishlist:'#0E8F7E', all:'#0B1640'};
-const listColors = l => { const c = COVERS[l && l.type] || COVERS.guide; return [c, c]; };
+const listColors = l => { if (l && l.tint) return [l.tint, l.tint]; const c = COVERS[l && l.type] || COVERS.guide; return [c, c]; };
 const AV_COLORS = ['#FFD166','#8FE3BF','#FFB0C6','#B4C4FF','#FFBE98','#D3B5FF'];
 const ALL = {id:'all', name:'Everything', type:'all', colors:['#E9EEF5','#E9EEF5'], desc:'Everything you have saved, across all your lists.', collab:[], pins:[]};
 
@@ -1301,6 +1407,79 @@ function saveLocal() {
   catch (e) { if (!saveWarned) { saveWarned = true; toast('This browser cannot store more, so recent changes last until you close the page.'); } }
 }
 function save() { noteTouched(); saveLocal(); if (STORE.on) syncOut(); if (STORE.account && !STORE.account.anon) setTimeout(adoptLocal, 0); }
+/* ---------- starter lists, made by PinIt ---------- */
+const PICKS = (() => {
+  const B = {by:'PinIt'};
+  const pl = a => a.map(([n, c, ar, la, lo, note]) => P(n, c, ar, la, lo, {...B, note}));
+  const md = (k, a) => a.map(([n, y, c, note]) => newItem({kind:k, name:n, year:String(y), creator:c, note, ...B}));
+  const L = (id, name, desc, tint, tone, word, tags, pins) => ({id:'pick-' + id, name, desc, type:'guide', vis:'public', by:'PinIt', pick:true, collab:[], colors:[tint, tone], tint, tone, word, tags, info:[], log:[], pins});
+  return [
+    L('paris', 'A weekend in Paris', 'The big sights, with time left to wander.', '#1D3FD6', '#4C6BFF', ['Paris'], ['city', 'food'], pl([
+      ['Musée d’Orsay','sight','7th',48.8600,2.3266,'Impressionists in an old railway station. Head for the giant clock.'],
+      ['Sainte-Chapelle','sight','Île de la Cité',48.8554,2.3450,'Go on a sunny day, when the stained glass lights up.'],
+      ['Shakespeare and Company','shop','Latin Quarter',48.8526,2.3471,'English bookshop across the river from Notre-Dame.'],
+      ['L’As du Fallafel','food','Le Marais',48.8574,2.3590,'Famous falafel. The queue is part of it.'],
+      ['Place des Vosges','nature','Le Marais',48.8556,2.3655,'A good square for doing nothing.'],
+      ['Canal Saint-Martin','drink','10th',48.8710,2.3650,'Sit by the water with a drink in the early evening.'],
+      ['Sacré-Cœur','sight','Montmartre',48.8867,2.3431,'Walk up through the back streets for the view.']])),
+    L('rome', 'Rome on foot', 'Close enough together to walk the lot.', '#C23B12', '#F2541B', ['Rome'], ['city', 'food', 'coffee'], pl([
+      ['Pantheon','sight','Centro Storico',41.8986,12.4769,'Stand under the opening in the roof.'],
+      ['Sant’Eustachio Il Caffè','coffee','Centro Storico',41.8983,12.4754,'Old-school espresso, drunk standing up.'],
+      ['Trevi Fountain','sight','Trevi',41.9009,12.4833,'Very early or very late is best.'],
+      ['Campo de’ Fiori','shop','Centro Storico',41.8955,12.4722,'Market square by day, drinks by night.'],
+      ['Santa Maria in Trastevere','drink','Trastevere',41.8895,12.4700,'Start here, then follow your nose to dinner.'],
+      ['Galleria Borghese','sight','Villa Borghese',41.9142,12.4922,'Book ahead, then walk it off in the park.'],
+      ['Colosseum','sight','Celio',41.8902,12.4922,'Get a timed ticket before you travel.']])),
+    L('edinburgh', 'Edinburgh in two days', 'Hills, history and a beach.', '#0E8F7E', '#19B8A2', ['Edin-','burgh'], ['city', 'days'], pl([
+      ['Edinburgh Castle','sight','Old Town',55.9486,-3.1999,'Start at the top and work down.'],
+      ['The Royal Mile','sight','Old Town',55.9500,-3.1870,'Duck into the closes either side.'],
+      ['National Museum of Scotland','sight','Old Town',55.9470,-3.1905,'A strong rainy-day plan.'],
+      ['Dean Village','nature','West End',55.9520,-3.2180,'Pretty old mill village by the river.'],
+      ['Arthur’s Seat','nature','Holyrood Park',55.9441,-3.1618,'The big view. Wear proper shoes.'],
+      ['Portobello Beach','nature','Portobello',55.9530,-3.1100,'A proper beach a short bus ride away.']])),
+    L('markets', 'London’s best markets', 'Go hungry. Check opening days before you set off.', '#D42A6B', '#F0568F', ['London','markets'], ['food', 'days', 'coffee'], pl([
+      ['Borough Market','food','London Bridge',51.5055,-0.0910,'The big one. Weekday mornings are calmer.'],
+      ['Maltby Street Market','food','Bermondsey',51.4998,-0.0760,'Small, under the railway arches.'],
+      ['Broadway Market','food','Hackney',51.5365,-0.0617,'Finish in London Fields with a picnic.'],
+      ['Columbia Road Flower Market','shop','Bethnal Green',51.5293,-0.0710,'Flowers, bustle and good coffee nearby.'],
+      ['Portobello Road Market','shop','Notting Hill',51.5170,-0.2056,'Antiques at one end, street food at the other.'],
+      ['Brixton Village','food','Brixton',51.4625,-0.1120,'Covered arcades full of small restaurants.']])),
+    L('kids', 'London with kids', 'Places that work for small people.', '#6A3FE0', '#8F6BFF', ['London','with kids'], ['family', 'days'], pl([
+      ['Natural History Museum','sight','South Kensington',51.4967,-0.1764,'Dinosaurs first, whale second.'],
+      ['Science Museum','sight','South Kensington',51.4978,-0.1745,'Next door, so you can switch if it’s heaving.'],
+      ['London Transport Museum','sight','Covent Garden',51.5119,-0.1215,'Old buses to climb on.'],
+      ['Diana Memorial Playground','nature','Kensington Gardens',51.5094,-0.1887,'Huge pirate ship in the sand.'],
+      ['Coram’s Fields','nature','Bloomsbury',51.5238,-0.1197,'Adults only get in with a child.'],
+      ['Young V&A','sight','Bethnal Green',51.5290,-0.0553,'Made for children to touch and play.'],
+      ['Horniman Museum and Gardens','sight','Forest Hill',51.4410,-0.0610,'Odd, lovely museum with big gardens.']])),
+    L('surrey', 'Surrey Hills days out', 'Walks, views and a cup of tea after.', '#1B8A4B', '#35B36B', ['Surrey','Hills'], ['days', 'family'], pl([
+      ['Box Hill','nature','Tadworth',51.2510,-0.3100,'Stepping stones at the bottom, view at the top.'],
+      ['Denbies Wine Estate','drink','Dorking',51.2430,-0.3300,'Vineyard walks and a tasting.'],
+      ['Polesden Lacey','sight','Great Bookham',51.2570,-0.3740,'Grand house with gardens and trails.'],
+      ['Leith Hill Tower','nature','Dorking',51.1760,-0.3700,'High enough to see for miles on a clear day.'],
+      ['Newlands Corner','nature','Guildford',51.2330,-0.5060,'Easy parking, big view, short walks.'],
+      ['RHS Garden Wisley','nature','Wisley',51.3130,-0.4740,'Worth a trip in any season.']])),
+    L('feelgood', 'Feel-good films', 'For when you want to end the day happier.', '#E07A00', '#FFB13B', ['Feel-good','films'], ['film'], md('film', [
+      ['Paddington 2',2017,'Paul King','As good as everyone says.'], ['Sing Street',2016,'John Carney','Start a band, get the girl, 1980s Dublin.'],
+      ['Chef',2014,'Jon Favreau','Don’t watch it hungry.'], ['Little Miss Sunshine',2006,'Jonathan Dayton and Valerie Faris','A yellow van and a terrible road trip.'],
+      ['School of Rock',2003,'Richard Linklater','Jack Black at full volume.'], ['Amélie',2001,'Jean-Pierre Jeunet','Paris at its most charming.']])),
+    L('boxsets', 'Box sets worth a weekend', 'Clear the diary.', '#0B1640', '#33458F', ['Weekend','box sets'], ['tv'], md('tv', [
+      ['Chernobyl',2019,'HBO and Sky','Five episodes. Gripping and grim.'], ['Fleabag',2016,'BBC','Two short, perfect series.'],
+      ['Severance',2022,'Apple TV+','Office life, but very wrong.'], ['The Bear',2022,'FX','Stressful, warm, and you’ll want a sandwich.'],
+      ['Succession',2018,'HBO','Awful people, brilliant writing.'], ['Band of Brothers',2001,'HBO','Still the benchmark.']])),
+    L('fantasy', 'Fantasy to get lost in', 'First books, so you can start here.', '#A12BB5', '#C95BDB', ['Get lost','in fantasy'], ['book'], md('book', [
+      ['The Hobbit',1937,'J.R.R. Tolkien','Where it all starts.'], ['A Wizard of Earthsea',1968,'Ursula K. Le Guin','Short, wise and beautiful.'],
+      ['Assassin’s Apprentice',1995,'Robin Hobb','Slow burn, big heart.'], ['The Final Empire',2006,'Brandon Sanderson','A heist with a clever magic system.'],
+      ['The Lies of Locke Lamora',2006,'Scott Lynch','Con artists in a fantasy Venice.'], ['Jonathan Strange & Mr Norrell',2004,'Susanna Clarke','Magic returns to Regency England.']])),
+    L('flight', 'Page-turners for a flight', 'Hard to put down at 35,000 feet.', '#0B7FAB', '#2FA9D8', ['Plane','reads'], ['book'], md('book', [
+      ['And Then There Were None',1939,'Agatha Christie','Ten strangers, one island.'], ['Rebecca',1938,'Daphne du Maurier','Creeping dread in a big house.'],
+      ['The Talented Mr. Ripley',1955,'Patricia Highsmith','You’ll root for the wrong man.'], ['Gone Girl',2012,'Gillian Flynn','Trust nobody.'],
+      ['The Martian',2011,'Andy Weir','Funny, clever survival story.']]))
+  ];
+})();
+const FOLLOW_KEY = 'pinit-follow';
+let FOLLOW = []; try { const a = JSON.parse(localStorage.getItem(FOLLOW_KEY) || '[]'); if (Array.isArray(a)) FOLLOW = a.filter(x => typeof x === 'string'); } catch (e) {}
+const libLists = () => S.lists.concat(PICKS.filter(l => FOLLOW.includes(l.id)));
 let S = load();
 /* When each list last changed: lists here are stamped when something in them changes; shared lists also use the server's times. */
 const SIGS = new Map();
@@ -1363,13 +1542,13 @@ normalise(S); stampAdded(S); stampStatus(S);
 if (seeded3) { try { localStorage.setItem(STORE_KEY, JSON.stringify({lists:S.lists.filter(l => !l.remote)})); } catch (e) {} }
 noteTouched();
 
-const V = {libOpen:false, list:S.lists[0] ? S.lists[0].id : 'all', editLib:false, editList:false, editing:null, sel:null, detail:false, playing:false, drop:false, q:'', filter:'all', tab:'list', route:true, stFilter:'all', replay:false, rp:0, pi:null,
+const V = {libOpen:true, sec:null, from:'home', hf:'all', cat:null, libSort:'recent', list:S.lists[0] ? S.lists[0].id : 'all', editLib:false, editList:false, editing:null, sel:null, detail:false, playing:false, drop:false, q:'', filter:'all', tab:'home', route:true, stFilter:'all', replay:false, rp:0, pi:null,
   delConfirm:false, mapKey:'', mapScope:'', mainScope:'', dropIds:null, photoFor:null, infoClosed:new Set(), infoOpen:new Set(), actOpen:new Set(), actEdit:null};
 let MAP = null;
 
-const getList = id => S.lists.find(l => l.id === id);
+const getList = id => S.lists.find(l => l.id === id) || PICKS.find(l => l.id === id);
 const allItems = () => S.lists.flatMap(l => l.pins.map(p => ({p, l})));
-function findPin(id) { for (const l of S.lists) { const p = l.pins.find(x => x.id === id); if (p) return {p, l}; } return null; }
+function findPin(id) { for (const l of S.lists) { const p = l.pins.find(x => x.id === id); if (p) return {p, l}; } for (const l of PICKS) { const p = l.pins.find(x => x.id === id); if (p) return {p, l}; } return null; }
 function currentItems() {
   if (V.q) {
     const q = V.q.toLowerCase();
@@ -1599,7 +1778,7 @@ function applyLists(snap) {
     if (waiting('lists/' + d.id)) continue;
     if (!l) {
       l = {id:d.id, pins:[], collab:[], remote:true}; S.lists.unshift(l); changed = true;
-      if (V.joinTarget === d.id) { V.joinTarget = null; V.list = d.id; V.sel = null; V.detail = false; V.q = ''; if (isMobile()) V.tab = 'list'; }
+      if (V.joinTarget === d.id) { V.joinTarget = null; V.list = d.id; V.sel = null; V.detail = false; V.q = ''; V.tab = 'list'; }
     }
     let sh = STORE.shadow.get(d.id); if (!sh) { sh = {meta:'', items:new Map(), loaded:false}; STORE.shadow.set(d.id, sh); }
     const order = (Array.isArray(m.order) ? m.order : []).filter(x => typeof x === 'string').slice(0, 2000);
@@ -2215,6 +2394,7 @@ function coverDoc(c) {
   return null;
 }
 function cover(l) {
+  if (l.pick) return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${l.tint}"/><circle cx="78" cy="26" r="40" fill="${l.tone}"/><circle cx="78" cy="26" r="18" fill="${l.tint}" opacity=".55"/>${l.word.map((w, i) => `<text x="9" y="${90 - (l.word.length - 1 - i) * 17}" fill="#fff" font-family="Figtree,system-ui,sans-serif" font-weight="800" font-size="${Math.min(l.word.length > 1 ? 17 : 27, 148 / Math.max(...l.word.map(x => x.length)))}" letter-spacing="-.4">${esc(w)}</text>`).join('')}</svg>`;
   if (l.coverPh) { const c = coverDoc(l.coverPh); if (c) return c.kind === 'asset' ? `<img class="cv" src="${esc(STORE.assetUrl(c.asset))}" alt="">` : `<img class="cv" src="${c.src}" alt="">`; }
   const gid = 'g' + uid();
   const [a, b] = listColors(l);
@@ -2256,12 +2436,15 @@ function photoHTML(ph) {
 /* ---------- render ---------- */
 function render() {
   if (V.list !== 'all' && !getList(V.list)) V.list = S.lists[0] ? S.lists[0].id : 'all';
+  if (V.lastList !== undefined && V.list !== V.lastList && !V.editLib && ['home', 'search', 'library'].includes(V.tab) && !V.q && getList(V.lastList)) V.tab = 'list';
+  V.lastList = V.list;
+  if (!isMobile() && V.tab === 'library') V.tab = 'home';
   document.body.dataset.tab = V.tab;
   /* Wide screens: "Your lists" folds away to give the list, map and pin more room, and comes back with one click. */
   document.body.classList.toggle('lib-closed', !V.libOpen);
   { const nm = noMap(), was = document.body.classList.contains('no-map'); document.body.classList.toggle('no-map', nm); if (was && !nm) setTimeout(afterMapShown, 0); }
   const lt = $('#libToggle');
-  if (lt) { lt.innerHTML = `${icon(V.libOpen ? 'panelHide' : 'panelShow')}<span>${V.libOpen ? 'Hide lists' : 'Show lists'}</span>`; lt.title = V.libOpen ? 'Hide your lists' : 'Show your lists'; lt.setAttribute('aria-expanded', String(V.libOpen)); lt.classList.toggle('on', V.libOpen); }
+  if (lt) { lt.innerHTML = `${icon(V.libOpen ? 'panelHide' : 'panelShow')}<span>${V.libOpen ? 'Hide library' : 'Show library'}</span>`; lt.title = V.libOpen ? 'Hide your lists' : 'Show your lists'; lt.setAttribute('aria-expanded', String(V.libOpen)); lt.classList.toggle('on', V.libOpen); }
   updateMini();
   renderLibrary(); renderMain(); renderDetail(); renderMapTools(); renderNav(); syncMap(); renderReplay();
 }
@@ -2280,18 +2463,18 @@ function ownLine(l) {
 }
 function renderLibrary() {
   const f = V.filter;
-  const lists = S.lists.filter(l => f === 'all' || l.type === f).map(l => [l, recency(l)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const lists = libLists().filter(l => f === 'all' || l.type === f).map(l => [l, recency(l)]).sort((a, b) => V.libSort === 'az' ? a[0].name.localeCompare(b[0].name) : b[1] - a[1]).map(x => x[0]);
   const total = S.lists.reduce((n, l) => n + l.pins.length, 0);
   const inner = l => `<span class="cover sm">${cover(l)}</span>
     <span class="lib-txt"><span class="lib-name">${esc(l.name)}${chatUnread(l) ? '<i class="unread" title="New chat messages"></i>' : ''}</span>
     <span class="lib-sub">${l.id === 'all' ? `${icon('list')} ${total} item${total === 1 ? '' : 's'}` : ownLine(l)}${l.id !== 'all' && recency(l) ? `<span class="lib-when${Date.now() - recency(l) < 86400000 ? ' fresh' : ''}" title="Last changed ${new Date(recency(l)).toLocaleString('en-GB', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'})}">${whenShort(recency(l))}</span>` : ''}</span></span>`;
-  const row = l => (V.editLib && l.id !== 'all')
-    ? `<div class="lib-row editing ${V.list === l.id && !V.q ? 'on' : ''}">${inner(l)}<button type="button" class="icon-btn del" data-action="delete-list" data-id="${l.id}" aria-label="Delete ${esc(l.name)}" title="Delete list">${icon('trash')}</button></div>`
-    : `<button type="button" class="lib-row ${V.list === l.id && !V.q ? 'on' : ''}" data-action="open-list" data-id="${l.id}">${inner(l)}</button>`;
+  const row = l => (V.editLib && l.id !== 'all' && !l.pick)
+    ? `<div class="lib-row editing ${V.list === l.id && V.tab !== 'home' && V.tab !== 'search' ? 'on' : ''}">${inner(l)}<button type="button" class="icon-btn del" data-action="delete-list" data-id="${l.id}" aria-label="Delete ${esc(l.name)}" title="Delete list">${icon('trash')}</button></div>`
+    : `<button type="button" class="lib-row ${V.list === l.id && V.tab !== 'home' && V.tab !== 'search' ? 'on' : ''}" data-action="open-list" data-id="${l.id}">${inner(l)}</button>`;
   $('#library').innerHTML = `
-    <div class="lib-head"><h2>${icon('library')} Your lists</h2><span class="lib-head-btns">${S.lists.length ? `<button type="button" class="txt-btn ${V.editLib ? 'on' : ''}" data-action="lib-edit" aria-pressed="${V.editLib}">${V.editLib ? 'Done' : 'Edit'}</button>` : ''}<button type="button" class="icon-btn" data-action="import" aria-label="Import from Google Maps" title="Import from Google Maps">${icon('import')}</button><button type="button" class="icon-btn" data-action="new-list" aria-label="New list" title="New list">${icon('plus')}</button></span></div>
+    <div class="lib-head"><h2>Your library</h2><span class="lib-head-btns">${S.lists.length ? `<button type="button" class="txt-btn ${V.editLib ? 'on' : ''}" data-action="lib-edit" aria-pressed="${V.editLib}">${V.editLib ? 'Done' : 'Edit'}</button>` : ''}<button type="button" class="icon-btn" data-action="import" aria-label="Import from Google Maps" title="Import from Google Maps">${icon('import')}</button><button type="button" class="icon-btn" data-action="new-list" aria-label="New list" title="New list">${icon('plus')}</button></span></div>
     <div class="chips">${[['all','Activity'],['trip','Trips'],['guide','Guides'],['wishlist','Wishlists']].map(([k, t]) => `<button type="button" class="chip ${f === k ? 'on' : ''}" data-action="filter" data-f="${k}">${t}</button>`).join('')}</div>
-    <p class="lib-order">${icon('clock')} Latest changes to your lists</p>
+    <button type="button" class="lib-order" data-action="lib-sort" title="Change the order">${icon('updown')} ${V.libSort === 'az' ? 'A to Z' : 'Latest changes to your lists'}</button>
     <div class="lib-list">${f === 'all' ? row(ALL) : ''}${lists.map(row).join('') || '<p class="muted" style="padding:8px 10px;margin:0">No lists of this type yet.</p>'}</div>
     <div class="lib-foot"><button type="button" class="pill sm" data-action="photo-import">${icon('photos')} <span class="lf-l">Import trip photos</span></button><button type="button" class="pill sm" data-action="import">${icon('import')} <span class="lf-l">Import from Google Maps</span></button><span>${accountOn() ? 'Your lists are saved to your account.' : STORE.kind === 'hosted' && STORE.on ? 'Private lists stay on this device. <button type="button" class="link-btn" data-action="account">Sign in</button> to keep them everywhere.' : STORE.on ? 'Shared lists update for everyone with access. Private lists stay on this device.' : 'Your lists are saved in this browser only.'}</span></div>`;
 }
@@ -2432,7 +2615,7 @@ function openPreview(pl) {
     const hit = allItems().find(x => samePlace(x.p, pl));
     if (hit) {
       if (!currentItems().some(x => x.p.id === hit.p.id)) { V.list = hit.l.id; V.q = ''; $('#q').value = ''; V.editList = false; render(); }
-      if (isMobile() && V.tab !== 'map') { V.tab = 'map'; document.body.dataset.tab = 'map'; renderNav(); }
+      if (V.tab !== 'map') { V.tab = 'map'; document.body.dataset.tab = 'map'; renderNav(); }
       selectPin(hit.p.id); if (isMobile()) afterMapShown();
       return;
     }
@@ -2442,7 +2625,7 @@ function openPreview(pl) {
     type:pl.type || '', cat:guessCat((pl.type || '') + ' ' + (pl.name || ''))};
   V.sel = null; V.detail = true; updateRowsSel();
   if (MAP) { MAP.select(null); MAP.setTemp(pl.lat, pl.lng, pl.name || 'Dropped pin'); }
-  if (isMobile() && V.tab !== 'map') { V.tab = 'map'; document.body.dataset.tab = 'map'; renderNav(); afterMapShown(); }
+  if (V.tab !== 'map') { V.tab = 'map'; document.body.dataset.tab = 'map'; renderNav(); afterMapShown(); }
   else if (MAP && pl.fly) MAP.flyTo(pl.lat, pl.lng, mapPadRight());
   renderDetail();
 }
@@ -2519,7 +2702,11 @@ function listHTML() {
   const ed = canEdit(l), fo = isForeign(l);
   const people = l.id === 'all' ? ['You'] : l.by ? [l.by] : fo ? [ownerName(l), ...l.collab.filter(n => n !== ownerName(l)), ...(l.role === 'viewer' ? [] : ['You'])] : ['You', ...l.collab];
   const isTrip = l.type === 'trip';
+  const hasPl = l.pins.some(hasLoc) || (l.id === 'all' && allItems().some(x => hasLoc(x.p)));
+  const sec = V.sec && V.sec.id === l.id ? V.sec.k : ''; const cfg = INFO_CFG[l.type]; const nInfo = (l.info || []).length;
+  const secBtn = (k, ic, t, n) => `<button type="button" class="pill act sec ${sec === k ? 'on' : ''}" data-action="list-sec" data-k="${k}" aria-expanded="${sec === k}">${icon(ic)}<span>${t}</span>${n ? `<b>${n}</b>` : ''}</button>`;
   return `<div class="top-grad" style="--a:${listColors(l)[1]}">
+    <button type="button" class="icon-btn lp-back" data-action="list-back" aria-label="Back">${icon('back')}</button>
     <div class="list-hero">
       <div class="cover-wrap"><div class="cover lg">${cover(l)}</div>${ed && l.id !== 'all' ? `<button type="button" class="cover-pen" data-action="cover-photo" aria-label="Change the cover photo" title="Use your own photo">${icon('edit')}</button>${l.coverPh ? `<button type="button" class="cover-rm" data-action="cover-remove" aria-label="Remove the cover photo" title="Remove photo">${icon('close')}</button>` : ''}` : ''}</div>
       <div class="hero-txt">
@@ -2536,6 +2723,10 @@ function listHTML() {
       </div>
     </div>
     <div class="actions">
+      ${l.by && l.pick ? `<button type="button" class="pill ${FOLLOW.includes(l.id) ? 'on' : 'primary'}" data-action="follow" data-id="${l.id}" aria-pressed="${FOLLOW.includes(l.id)}">${icon(FOLLOW.includes(l.id) ? 'check' : 'plus')}<span>${FOLLOW.includes(l.id) ? 'In your library' : 'Add to library'}</span></button>` : ''}
+      ${hasPl ? `<button type="button" class="pill ${l.pick ? '' : 'primary'}" data-action="view-map">${icon('map')}<span>View on map</span></button>` : ''}
+      ${l.id !== 'all' && cfg && (nInfo || ed) ? secBtn('info', 'info', l.type === 'trip' ? 'Essentials' : 'Good to know', nInfo) : ''}
+      ${l.id !== 'all' && !l.pick ? secBtn('act', 'activity', 'Activity') : ''}
       ${l.id !== 'all' && !l.by ? `<button type="button" class="pill act" data-action="share" aria-label="Share">${icon('share')}<span>Share</span></button>` : ''}
       ${chatOn(l) ? `<button type="button" class="pill act chat-btn" data-action="chat" aria-label="${chatUnread(l) ? 'Chat, new messages' : 'Chat'}">${icon('chat')}<span>Chat</span>${chatUnread(l) ? '<i class="unread"></i>' : ''}</button>` : ''}
       ${ed || l.id === 'all' ? `<button type="button" class="pill act act-add" data-action="add-item">${icon('plus')}<span>Add</span></button>` : ''}
@@ -2543,8 +2734,7 @@ function listHTML() {
     </div>
   </div>
   ${l.id !== 'all' && !ed ? `<p class="ro-note">${icon('bookmark')}<span>View only. Tap the bookmark next to anything to save it to one of your own lists.</span></p>` : ''}
-  ${infoCardHTML(l)}
-  ${activityHTML(l)}
+  ${sec === 'info' ? infoCardHTML(l).replace('<details class="info-card"', '<details open class="info-card fixed"') : sec === 'act' ? activityHTML(l).replace('<details class="act-card"', '<details open class="act-card fixed"') : ''}
   ${statusFilterHTML(l)}
   ${V.editList && ed && items.length
     ? `<div class="rows-head edit-hint">${icon('updown')} Drag the arrows to change the order. Tap the bin to remove a pin.</div>`
@@ -2583,7 +2773,7 @@ function infoCardHTML(l) {
   const items = l.info || []; const ed = canEdit(l);
   if (!items.length && !ed) return '';
   return `<details class="info-card" data-list="${l.id}" ${V.infoOpen.has(l.id) || (!isMobile() && !V.infoClosed.has(l.id)) ? 'open' : ''}>
-    <summary class="info-head">${icon('info')}<span>${cfg.title}</span>${items.length ? `<span class="info-count">${items.length}</span>` : ''}<span class="info-chev">${icon('chev')}</span></summary>
+    <summary class="info-head" tabindex="-1">${icon('info')}<span>${cfg.title}</span>${items.length ? `<span class="info-count">${items.length}</span>` : ''}<span class="info-chev">${icon('chev')}</span></summary>
     <div class="info-body">
       ${items.length
         ? `<dl class="info-list">${items.map(it => { const u = firstUrl(it.value); return `<div class="info-row"><dt>${esc(it.label)}</dt><dd><span class="info-val">${linkify(it.value)}</span>${u ? `<button type="button" class="icon-btn xs" data-action="copy-text" data-text="${esc(u)}" aria-label="Copy link" title="Copy link">${icon('copy')}</button>` : ''}</dd></div>`; }).join('')}</dl>`
@@ -2634,13 +2824,60 @@ function googleResultsHTML() {
 function searchHTML() {
   const items = currentItems();
   return `<div class="search-head"><div class="eyebrow">${icon('search')} Search</div><h1>“${esc(V.q)}”</h1><p class="desc">${items.length} item${items.length === 1 ? '' : 's'} across your lists</p></div>
+  ${(() => { const q = V.q.toLowerCase(); const ls = [...new Set(libLists().concat(PICKS))].filter(l => (l.name + ' ' + l.desc).toLowerCase().includes(q)).slice(0, 6); return ls.length ? `<div class="home">${shelfRow('Lists', ls)}</div>` : ''; })()}
   ${googleResultsHTML()}
   <div class="rows-head"><span>#</span><span></span><span>Item</span><span class="col-by">By</span><span class="col-date">Date</span></div>
   <div class="rows">${items.length ? items.map((x, i) => rowHTML(x, i, true)).join('') : `<div class="empty">${icon('search')}<span>Nothing matches. Try a place, area, tag or note.</span></div>`}</div>`;
 }
+/* ---------- home, search and categories ---------- */
+const CATEGORIES = [
+  {id:'city', name:'City breaks', c:'#1D3FD6', ic:'map'}, {id:'food', name:'Food and drink', c:'#D9430F', ic:'food', f:p => isPlace(p) && ['food', 'drink'].includes(p.cat)},
+  {id:'days', name:'Days out', c:'#1B8A4B', ic:'nature', f:p => isPlace(p) && ['nature', 'sight', 'activity'].includes(p.cat)}, {id:'family', name:'With kids', c:'#D42A6B', ic:'heart'},
+  {id:'film', name:'Films', c:'#0B1640', ic:'film', f:p => kindOf(p) === 'film'}, {id:'tv', name:'TV series', c:'#6A3FE0', ic:'tv', f:p => kindOf(p) === 'tv'},
+  {id:'book', name:'Books', c:'#9A5B13', ic:'book', f:p => kindOf(p) === 'book'}, {id:'coffee', name:'Coffee', c:'#0B7FAB', ic:'coffee', f:p => isPlace(p) && p.cat === 'coffee'}];
+const HF = [['all', 'All'], ['place', 'Places'], ['watch', 'Films and TV'], ['book', 'Books']];
+const holds = (l, k) => k === 'all' || l.pins.some(p => k === 'place' ? isPlace(p) : k === 'watch' ? ['film', 'tv'].includes(kindOf(p)) : kindOf(p) === k) || (!l.pins.length && mediaKind(l) && (k === 'book' ? mediaKind(l) === 'book' : k === 'watch' && mediaKind(l) !== 'book'));
+function cardHTML(l, sub) {
+  return `<button type="button" class="card" data-action="open-list" data-id="${l.id}"><span class="cover">${cover(l)}</span><b>${esc(l.name)}</b><small>${sub || (l.by || isForeign(l) ? `By ${esc(ownerName(l))}` : l.vis === 'shared' && l.collab.length ? `With ${esc(l.collab.join(', '))}` : TYPE[l.type])}</small></button>`;
+}
+const shelfRow = (title, lists, note) => lists.length ? `<section class="hs"><h2>${title}</h2>${note ? `<p class="hs-note">${note}</p>` : ''}<div class="cards">${lists.map(l => cardHTML(l)).join('')}</div></section>` : '';
+function homeHTML() {
+  const h = new Date().getHours(); const hi = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  const byNew = a => a.map(l => [l, recency(l)]).sort((x, y) => y[1] - x[1]).map(x => x[0]);
+  const k = V.hf; const lib = byNew(S.lists.filter(l => holds(l, k)));
+  const mine = lib.filter(l => !isForeign(l) || ownKind(l) === 'group').slice(0, isMobile() ? 6 : 8);
+  const groups = lib.filter(l => ownKind(l) === 'group');
+  const news = groups.flatMap(l => activityOf(l).filter(e => !e.hidden && e.who !== 'You').slice(0, 2).map(e => ({e, l}))).sort((a, b) => b.e.at - a.e.at).slice(0, 4);
+  const follow = byNew(libLists().filter(l => (l.pick || ownKind(l) === 'follow') && holds(l, k)));
+  const picks = PICKS.filter(l => holds(l, k));
+  return `<div class="home"><header class="hm-top"><h1>${hi}${ME.name ? ', ' + esc(ME.name.split(' ')[0]) : ''}</h1>
+      <div class="chips">${HF.map(([id, t]) => `<button type="button" class="chip ${k === id ? 'on' : ''}" data-action="home-filter" data-f="${id}" aria-pressed="${k === id}">${t}</button>`).join('')}</div></header>
+    ${mine.length ? `<section class="hs first" aria-label="Your lists"><div class="tiles">${mine.map(l => `<button type="button" class="tile" data-action="open-list" data-id="${l.id}"><span class="cover">${cover(l)}</span><b>${esc(l.name)}</b>${chatUnread(l) ? '<i class="unread"></i>' : ''}</button>`).join('')}</div></section>`
+      : `<section class="hs first"><div class="hm-empty"><b>${k === 'all' ? 'Make your first list' : 'None of your lists have these yet'}</b><span>A trip, a guide, or films to watch with friends.</span><button type="button" class="pill primary" data-action="new-list">${icon('plus')} New list</button></div></section>`}
+    ${news.length ? `<section class="hs"><h2>What’s new in your groups</h2><div class="news">${news.map(({e, l}) => `<button type="button" class="nw" data-action="open-list" data-id="${l.id}" data-sec="act"><span class="cover">${cover(l)}</span><span class="nw-t"><span><b>${esc(e.who)}</b> ${esc(e.text)}</span><small>${esc(l.name)} · ${whenShort(e.at)}</small></span></button>`).join('')}</div></section>` : ''}
+    ${shelfRow('Lists you follow', follow)}
+    ${shelfRow('Somewhere to go', picks.filter(l => l.pins.some(isPlace)), 'Starter lists made by PinIt')}
+    ${shelfRow('Something to watch or read', picks.filter(l => !l.pins.some(isPlace)), 'Starter lists made by PinIt')}
+  </div>`;
+}
+const catTiles = () => `<div class="cats">${CATEGORIES.map(c => `<button type="button" class="ct" style="--c:${c.c}" data-action="open-cat" data-c="${c.id}"><b>${c.name}</b>${icon(c.ic)}</button>`).join('')}</div>`;
+function browseHTML() { return `<div class="home"><header class="hm-top"><h1>Browse</h1></header><section class="hs first">${catTiles()}</section></div>`; }
+function catHTML() {
+  const c = CATEGORIES.find(x => x.id === V.cat); if (!c) return browseHTML();
+  const items = c.f ? allItems().filter(x => c.f(x.p)) : [];
+  const seen = new Set(); const uniq = items.filter(x => { const n = x.p.name.toLowerCase(); if (seen.has(n)) return false; seen.add(n); return true; });
+  return `<div class="home"><header class="cat-top" style="--c:${c.c}"><button type="button" class="icon-btn" data-action="cat-back" aria-label="Back to all categories">${icon('back')}</button><h1>${c.name}</h1></header>
+    ${shelfRow('Made by PinIt', PICKS.filter(l => l.tags.includes(c.id)))}
+    ${uniq.length ? `<section class="hs"><h2>Already in your lists</h2><div class="rows">${uniq.slice(0, 30).map((x, i) => rowHTML(x, i, true)).join('')}</div></section>` : ''}</div>`;
+}
+function createHTML() {
+  const o = (a, ic, t, d) => `<button type="button" class="cr" data-action="${a}"><span>${icon(ic)}</span><span><b>${t}</b><small>${d}</small></span></button>`;
+  return `<h2>Create</h2><div class="crs">${o('new-list', 'list', 'New list', 'A trip, guide or wishlist, alone or with friends')}${o('add-item', 'plus', 'Add to a list', 'A place, film, TV series or book')}${o('photo-import', 'photos', 'Import trip photos', 'Turn holiday photos into a trip')}${o('import', 'import', 'Import from Google Maps', 'Bring in lists you’ve already saved')}</div><div class="m-actions"><button type="button" class="ghost" data-action="modal-close">Close</button></div>`;
+}
 function renderMain() {
-  const m = $('#main'); const scope = V.q ? 'q:' + V.q : V.list; const st = m.scrollTop;
-  m.innerHTML = V.q ? searchHTML() : listHTML();
+  const m = $('#main'); const pg = V.tab === 'home' || V.tab === 'library' ? 'home' : V.tab === 'search' ? 'search' : 'list';
+  const scope = pg === 'home' ? 'home' + V.hf : pg === 'search' ? 'q:' + V.q + '|' + V.cat : V.list; const st = m.scrollTop;
+  m.innerHTML = pg === 'home' ? homeHTML() : pg === 'search' ? (V.q ? searchHTML() : V.cat ? catHTML() : browseHTML()) : listHTML();
   m.scrollTop = scope === V.mainScope ? st : 0;
   V.mainScope = scope;
 }
@@ -2848,14 +3085,12 @@ function mediaKind(l) {
   if (/\b(films?|movies?|cinema)\b/.test(n)) return 'film';
   return null;
 }
-function noMap() {
-  if (isMobile() || V.q) return false;
-  const l = curList(); return !!l && l.id !== 'all' && (l.pins.length > 0 ? !l.pins.some(p => isPlace(p)) : !!mediaKind(l));
-}
-function renderDetail() {
+function noMap() { return false; }
+function renderDetail() { renderDetailBody(); document.body.classList.toggle('has-d', !$('#detail').hidden); }
+function renderDetailBody() {
   const d = $('#detail'); const f = V.sel && findPin(V.sel);
   if (!f && V.preview && V.detail) { d.hidden = false; d.innerHTML = previewHTML(V.preview); return; }
-  if ((!f || !V.detail) && noMap()) { d.hidden = false; d.innerHTML = `<div class="d-empty">${icon('list')}<p>Pick something from the list to see its details here.</p></div>`; return; }
+  if (false) { d.hidden = false; d.innerHTML = `<div class="d-empty">${icon('list')}<p>Pick something from the list to see its details here.</p></div>`; return; }
   if (!f || !V.detail) { d.hidden = true; d.innerHTML = ''; return; }
   const {p, l} = f; const c = cat(p.cat);
   d.hidden = false;
@@ -2982,10 +3217,11 @@ function gInfoHTML(p) {
 }
 
 function renderNav() {
-  const shelf = viewMode() === 'shelf';
-  $('#mnav').innerHTML = [['library','library','Lists'],['list','list','Items'],['map', shelf ? 'grid' : 'map', shelf ? 'Shelf' : 'Map']]
-    .map(([t, ic, lab]) => `<button type="button" class="${V.tab === t ? 'on' : ''}" data-action="tab" data-t="${t}">${icon(ic)}<span>${lab}</span></button>`).join('')
-    + `<button type="button" class="nav-add" data-action="add-item" aria-label="Add to a list"><i>${icon('plus')}</i><span>Add</span></button>`;
+  const cur = V.tab === 'list' || V.tab === 'map' ? V.from : V.tab;
+  $('#mnav').innerHTML = [['home','house','Home'],['search','search','Search'],['library','library','Library']]
+    .map(([t, ic, lab]) => `<button type="button" class="${cur === t ? 'on' : ''}" data-action="tab" data-t="${t}"${cur === t ? ' aria-current="page"' : ''}>${icon(ic)}<span>${lab}</span></button>`).join('')
+    + `<button type="button" class="nav-add" data-action="create"><i>${icon('plus')}</i><span>Create</span></button>`;
+  const hb = $('#homeBtn'); if (hb) hb.classList.toggle('on', V.tab === 'home');
 }
 function renderMapTools() {
   const isTrip = !V.q && V.list !== 'all' && curList().type === 'trip';
@@ -2994,12 +3230,13 @@ function renderMapTools() {
   const toggle = mix.places && mix.media ? `<span class="seg-toggle" role="group" aria-label="View">
       <button type="button" class="${mode === 'map' ? 'on' : ''}" data-action="set-view" data-v="map" aria-pressed="${mode === 'map'}">${icon('map')} Map</button>
       <button type="button" class="${mode === 'shelf' ? 'on' : ''}" data-action="set-view" data-v="shelf" aria-pressed="${mode === 'shelf'}">${icon('grid')} Shelf</button></span>` : '';
-  $('#mapTools').innerHTML = mode === 'shelf'
+  const back = `<button type="button" class="pill map-back" data-action="map-back">${icon('back')} Back to ${V.q ? 'search' : 'list'}</button>`;
+  $('#mapTools').innerHTML = back + (mode === 'shelf'
     ? `${ro ? '' : `<button type="button" class="pill primary" data-action="add-item">${icon('plus')} Add</button>`}${toggle}`
     : (ro ? '' : `<button type="button" class="pill primary" data-action="add-pin">${icon('plus')} Add place</button>`)
       + `<button type="button" class="pill" data-action="fit-map" aria-label="Fit map to pins" title="Fit map to pins">${icon('fit')}</button>`
       + (isTrip && mix.places ? `<button type="button" class="pill ${V.route ? 'on' : ''}" data-action="toggle-route" aria-pressed="${V.route}" title="Show the route between stops">${icon('route')} Route</button>` : '')
-      + toggle;
+      );
 }
 
 /* ---------- map or shelf: the right-hand view follows what the list holds ---------- */
@@ -3008,7 +3245,7 @@ function viewMix() {
   return {places:items.some(x => isPlace(x.p)), media:items.some(x => !isPlace(x.p)), any:items.length > 0};
 }
 function viewMode() {
-  if (V.drop) return 'map';
+  if (V.drop || V.tab === 'map') return 'map';
   const m = viewMix();
   if (m.media && !m.places) return 'shelf';
   if (m.places && !m.media) return 'map';
@@ -3520,7 +3757,7 @@ async function runImport(fileList) {
   const total = newLists.reduce((n, l) => n + l.pins.length, 0);
   const missing = newLists.reduce((n, l) => n + l.pins.filter(p => !hasLoc(p)).length, 0);
   Object.assign(V, {list:newLists[0].id, q:'', sel:null, detail:false, filter:'all'}); $('#q').value = ''; stopPlay();
-  if (isMobile()) V.tab = 'list';
+  V.tab = 'list';
   render();
   $('#modal').innerHTML = `<h2>Imported ${newLists.length} list${newLists.length === 1 ? '' : 's'}</h2>
     <p class="sub">${total} place${total === 1 ? '' : 's'} in total.${missing ? ` ${missing} still need a location. Open one and choose <b>Place on map</b>.` : ' Every place is on the map.'}</p>
@@ -3567,7 +3804,7 @@ function rowsHTML(l, items) {
 }
 /* On a phone the list view keeps a small map above it whenever the list has places. */
 function updateMini() {
-  const on = isMobile() && V.tab === 'list' && !V.drop && viewMode() === 'map' && currentItems().some(x => hasLoc(x.p));
+  const on = false;
   const was = document.body.classList.contains('mini');
   document.body.classList.toggle('mini', on);
   if (on && !was) afterMapShown();
@@ -3578,7 +3815,7 @@ function selectPin(id, {fly = true, detail = true} = {}) {
   const f = findPin(id); if (!f) return;
   if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); }
   V.sel = id; V.detail = detail; V.delConfirm = false;
-  const mapVisible = !isMobile() || V.tab === 'map' || document.body.classList.contains('mini');
+  const mapVisible = V.tab === 'map';
   if (fly && MAP && hasLoc(f.p) && mapVisible) MAP.flyTo(f.p.lat, f.p.lng, mapPadRight());
   if (MAP) MAP.select(id);
   updateRowsSel(); renderDetail(); renderMapTools();
@@ -3594,7 +3831,7 @@ function togglePlay() { if (!V.replay) startPlay(); else if (V.playing) pausePla
 function startPlay() {
   const items = currentItems(); if (!items.length) return;
   V.replay = true; V.playing = true; V.rp = 0;
-  if (isMobile() && V.tab !== 'map') { V.tab = 'map'; document.body.dataset.tab = 'map'; updateMini(); renderNav(); afterMapShown(); }
+  if (V.tab !== 'map') { V.tab = 'map'; document.body.dataset.tab = 'map'; updateMini(); renderNav(); afterMapShown(); }
   selectPin(items.some(x => x.p.id === V.sel) ? V.sel : items[0].p.id, {detail:false});
   renderReplay(); scheduleStep();
 }
@@ -3771,7 +4008,7 @@ async function confirmPhotoImport() {
   }
   save(); closeModal(); stopPlay();
   Object.assign(V, {list:tgt.id, q:'', sel:null, detail:false, stFilter:'all', editList:false, dropIds}); $('#q').value = '';
-  if (isMobile()) V.tab = 'list';
+  V.tab = 'list';
   render(); fitCurrent(true);
   toast(`Added ${stops} stop${stops === 1 ? '' : 's'} and ${nph} photo${nph === 1 ? '' : 's'} to ${tgt.name}`);
 }
@@ -3841,14 +4078,14 @@ function startDrop(msg) {
   if (!myLists().length) { openModal(newListHTML(), '#nlName'); toast('Create a list first, then add pins to it.'); return; }
   stopPlay(); V.drop = true; renderView(); renderMapTools();
   $('#dropBanner span').textContent = msg || 'Tap or click the map to drop your pin';
-  if (isMobile() && V.tab !== 'map') { V.tab = 'map'; document.body.dataset.tab = 'map'; renderNav(); afterMapShown(); }
+  if (V.tab !== 'map') { V.tab = 'map'; document.body.dataset.tab = 'map'; renderNav(); afterMapShown(); }
   if (isMobile()) { V.detail = false; renderDetail(); }
   $('#dropBanner').hidden = false;
   if (MAP) MAP.setDrop(true);
 }
 function endDrop() { V.drop = false; V.placing = null; $('#dropBanner').hidden = true; if (MAP) MAP.setDrop(false); renderView(); renderMapTools(); }
 function onMapClick(lat, lng, name, area, placeId, type) {
-  if (!V.drop && isMobile() && V.tab === 'list') { ACTIONS.tab({dataset:{t:'map'}}); return; }
+  if (!V.drop && V.tab === 'list') { ACTIONS.tab({dataset:{t:'map'}}); return; }
   if (!V.drop) { openPreview({lat, lng, name, area:shortArea(area), placeId, type}); return; }
   const placing = V.placing && findPin(V.placing);
   endDrop();
@@ -3968,13 +4205,14 @@ function toast(msg, undo) {
 /* ---------- actions ---------- */
 const ACTIONS = {
   'lib-toggle': () => { V.libOpen = !V.libOpen; render(); afterMapShown(); },
-  'open-list': t => { if (V.filter === 'all' && t.dataset.id !== 'all') V.actOpen.add(t.dataset.id); V.list = t.dataset.id; V.q = ''; V.editList = false; V.editing = null; V.stFilter = 'all'; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } $('#q').value = ''; stopPlay(); V.sel = null; V.detail = false; if (isMobile()) V.tab = 'list'; endDrop(); render(); },
+  'open-list': t => { if (V.tab !== 'list' && V.tab !== 'map') V.from = V.tab; V.sec = t.dataset.sec ? {id:t.dataset.id, k:t.dataset.sec} : null; V.list = t.dataset.id; V.q = ''; V.editList = false; V.editing = null; V.stFilter = 'all'; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } $('#q').value = ''; stopPlay(); V.sel = null; V.detail = false; endDrop(); V.tab = 'list'; render(); },
   'filter': t => { V.filter = t.dataset.f; renderLibrary(); },
   'select-pin': t => pickPin(t.dataset.id),
   'close-detail': () => { V.detail = false; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } renderDetail(); },
   'goto-pin': t => {
     const l = getList(t.dataset.list); if (!l) return;
-    if (V.q || (V.list !== 'all' && V.list !== l.id)) { V.list = l.id; V.q = ''; $('#q').value = ''; V.editList = false; render(); }
+    if (V.tab === 'home' || V.tab === 'search') V.tab = 'list';
+    if (V.q || V.tab === 'list' || (V.list !== 'all' && V.list !== l.id)) { V.list = l.id; V.q = ''; $('#q').value = ''; V.editList = false; render(); }
     selectPin(t.dataset.id);
   },
   'save-pin': t => {
@@ -4048,11 +4286,26 @@ const ACTIONS = {
   },
   'clear-key': () => { try { localStorage.removeItem(KEY_STORE); } catch (e) {} closeModal(); toast('Key removed. The preview map returns next time you open the page.'); },
   'cancel-drop': () => endDrop(),
-  'fit-map': () => { if (isMobile() && V.tab !== 'map') { V.tab = 'map'; document.body.dataset.tab = 'map'; renderNav(); requestAnimationFrame(() => { if (MAP) { MAP.resize(); fitCurrent(false); } }); } else fitCurrent(true); },
+  'fit-map': () => { if (V.tab !== 'map') { V.tab = 'map'; document.body.dataset.tab = 'map'; renderNav(); requestAnimationFrame(() => { if (MAP) { MAP.resize(); fitCurrent(false); } }); } else fitCurrent(true); },
   'toggle-route': () => { V.route = !V.route; syncMap(); renderMapTools(); },
   'zoom-in': () => MAP && MAP.zoomBy(1),
   'zoom-out': () => MAP && MAP.zoomBy(-1),
-  'tab': t => { V.tab = t.dataset.t; document.body.dataset.tab = V.tab; updateMini(); renderNav(); if (V.tab === 'map' || document.body.classList.contains('mini')) afterMapShown(); },
+  'tab': t => {
+    const to = t.dataset.t; V.tab = to;
+    if (to !== 'map' && to !== 'list') { V.from = to; V.detail = false; V.q = ''; $('#q').value = ''; V.cat = null; V.editList = false; if (V.drop) endDrop(); }
+    render(); if (to === 'map') afterMapShown();
+    if (to === 'search' && !isMobile()) $('#q').focus();
+  },
+  'create': () => openModal(createHTML(), null),
+  'home-filter': t => { V.hf = t.dataset.f; renderMain(); },
+  'open-cat': t => { V.tab = 'search'; V.from = 'search'; V.cat = t.dataset.c; V.q = ''; $('#q').value = ''; render(); },
+  'cat-back': () => { V.cat = null; render(); },
+  'list-back': () => { V.tab = V.from || 'home'; V.detail = false; render(); },
+  'list-sec': t => { const k = t.dataset.k; V.sec = V.sec && V.sec.id === V.list && V.sec.k === k ? null : {id:V.list, k}; renderMain(); },
+  'view-map': () => { V.view = 'map'; V.tab = 'map'; V.detail = false; V.sel = null; render(); afterMapShown(); setTimeout(() => fitCurrent(false), 60); },
+  'map-back': () => { if (V.drop) endDrop(); V.tab = V.q ? 'search' : 'list'; V.detail = false; if (V.preview) { V.preview = null; if (MAP) MAP.setTemp(null); } render(); },
+  'lib-sort': () => { V.libSort = V.libSort === 'az' ? 'recent' : 'az'; renderLibrary(); },
+  'follow': t => { const id = t.dataset.id; const on = FOLLOW.includes(id); FOLLOW = on ? FOLLOW.filter(x => x !== id) : [id, ...FOLLOW]; lsSet(FOLLOW_KEY, JSON.stringify(FOLLOW)); renderLibrary(); renderMain(); toast(on ? 'Removed from your library' : 'Added to your library'); },
   'new-list': () => openModal(newListHTML(), '#nlName'),
   'chat': () => { const l = getList(V.list); if (l && chatOn(l)) openChat(l); },
   'chat-del': async t => { try { await STORE.chat.remove(+t.dataset.id); if (CHAT.open) loadChat(CHAT.open); } catch (e) { toast('Could not delete that message.'); } },
@@ -4138,7 +4391,7 @@ const ACTIONS = {
     idbClear(); IDB_URLS.clear();
     save(); closeModal(); stopPlay(); endDrop();
     Object.assign(V, {list:S.lists[0] ? S.lists[0].id : 'all', sel:null, detail:false, q:'', filter:'all', stFilter:'all', mapKey:'', mapScope:''});
-    $('#q').value = ''; if (isMobile()) V.tab = 'list';
+    $('#q').value = ''; V.tab = 'list';
     render(); toast('This device has been reset');
   },
   'settings': () => openModal(settingsHTML(), null),
@@ -4244,7 +4497,7 @@ document.addEventListener('submit', async e => {
       l.pins.push(p); save(); closeModal();
       if (V.list !== 'all') V.list = l.id;
       V.q = ''; $('#q').value = ''; V.stFilter = 'all'; V.dropIds = new Set([p.id]);
-      renderLibrary(); renderMain(); syncMap(); selectPin(p.id, {fly:false});
+      render(); selectPin(p.id, {fly:false});
       toast(`Pinned to ${l.name}`);
     }
   } else if (kind === 'ask-name') {
@@ -4263,7 +4516,7 @@ document.addEventListener('submit', async e => {
     if (remote) l.ownerId = ME.id;
     S.lists.unshift(l); save(); closeModal();
     Object.assign(V, {list:l.id, q:'', sel:null, detail:false, filter:'all', stFilter:'all'}); $('#q').value = ''; stopPlay();
-    if (isMobile()) V.tab = 'list';
+    V.tab = 'list';
     render(); toast('List created. Add your first item.'); nudgeSignIn(remote ? 'share' : 'list');
   } else if (kind === 'info') {
     const l = getList(f.dataset.id); if (!l) return;
@@ -4438,14 +4691,14 @@ $('#q').addEventListener('keydown', e => {
   const q = e.target.value.trim();
   if (!q || !(MAP && MAP.kind === 'google')) return;
   e.preventDefault(); clearTimeout(qT);
-  V.q = q; if (isMobile()) { V.tab = 'list'; document.body.dataset.tab = 'list'; renderNav(); }
+  V.q = q; V.tab = 'search'; document.body.dataset.tab = 'search'; renderNav();
   renderLibrary(); syncMap(); googleSearch(q);
 });
 $('#q').addEventListener('input', e => {
   clearTimeout(qT);
   qT = setTimeout(() => {
     V.q = e.target.value.trim(); stopPlay();
-    if (isMobile() && V.q) V.tab = 'list';
+    if (V.q || V.tab === 'search') V.tab = 'search';
     document.body.dataset.tab = V.tab; renderNav();
     renderLibrary(); renderMain(); renderMapTools(); syncMap();
   }, 180);
@@ -4486,16 +4739,16 @@ document.addEventListener('keydown', e => {
   }
   const tag = e.target.tagName;
 });
-mobileMQ.addEventListener('change', () => { if (!isMobile() && V.sel) V.detail = true; render(); afterMapShown(); });
+mobileMQ.addEventListener('change', () => { render(); afterMapShown(); });
 
 /* ---------- boot ---------- */
 $('.brand .mark').innerHTML = icon('pin');
-$('#searchIc').innerHTML = icon('search');
+$('#searchIc').innerHTML = icon('search'); $('#homeBtn').innerHTML = icon('house');
+$('#q').addEventListener('focus', () => { if (V.tab !== 'search') { V.from = 'search'; V.tab = 'search'; V.detail = false; render(); } });
 $('#keyBtn').innerHTML = icon('settings');
 $('#miniExpand').innerHTML = icon('expand');
 if (!extrasOn()) applyExtras();
 renderMapTools();
-if (!isMobile()) { const fl = getList(V.list); const first = fl && fl.pins[0]; if (first) { V.sel = first.id; V.detail = true; } }
 render();
 initMap();
 initStore();
